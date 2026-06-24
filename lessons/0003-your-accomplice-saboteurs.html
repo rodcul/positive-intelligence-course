@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ · Lesson 3 — Your Accomplice Saboteurs</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Positive Intelligence · Chapter 3 of 6</p>
+    <h1>Your Accomplice Saboteurs</h1>
+    <p>The Judge never works alone — meet its nine helpers and find your top two.</p>
+    <div class="meta"><span>⏱ ~10 min</span><span>🎯 ID your top 2–3</span><span>✋ Self-assessment</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i><i></i></div>
+
+  <p class="lead">Last chapter you met the Judge — the master Saboteur that finds fault with you, others, and your circumstances. Today you meet its crew. The Judge recruits a few favourite <strong>accomplices</strong> to do its dirty work, and naming your top two or three is one of the most useful things you'll do in this whole course.</p>
+
+  <h2><span class="num">1</span>Why these patterns feel like "just you"</h2>
+  <p>Saboteurs are <strong>automatic, habitual mind patterns</strong> — each with its own voice and beliefs — that you built in childhood to survive, and that you no longer need.<sup><a href="#c1">1</a></sup> They were clever once. Now they run on autopilot and work against your best interest.</p>
+  <p>The Judge is the master of them, but it rarely acts alone. It recruits <strong>accomplices</strong> — and their greatest damage is convincing you that <em>they are you.</em> When the Stickler says "redo it, it's still not right," it doesn't feel like a pattern talking. It feels like your standards. Like your personality. That's the trick.</p>
+  <div class="call saboteur"><span class="tag">Don't fight them</span><p>The instinct is to wrestle a Saboteur into submission — but fighting <em>is</em> the Judge ("I shouldn't be like this"). Instead, do one quiet thing: <strong>observe and label.</strong> "Ah — there's the Pleaser." Like stamping a passport. As Eckhart Tolle put it, the ego "melts like a snowman under the light of conscious awareness."<sup><a href="#c1">1</a></sup></p></div>
+
+  <h2><span class="num">2</span>The nine accomplices</h2>
+  <figure style="margin:24px 0;text-align:center;">
+    <svg viewBox="0 0 720 470" style="width:100%;max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" role="img" aria-label="The Judge at the centre, surrounded by its nine accomplice Saboteurs: Stickler, Pleaser, Hyper-Achiever, Victim, Hyper-Rational, Hyper-Vigilant, Restless, Controller, and Avoider.">
+      <g stroke="#cdbfa9" stroke-width="1.5">
+        <line x1="360" y1="230" x2="360" y2="65"/><line x1="360" y1="230" x2="466" y2="104"/>
+        <line x1="360" y1="230" x2="522" y2="201"/><line x1="360" y1="230" x2="503" y2="312"/>
+        <line x1="360" y1="230" x2="416" y2="385"/><line x1="360" y1="230" x2="304" y2="385"/>
+        <line x1="360" y1="230" x2="217" y2="312"/><line x1="360" y1="230" x2="198" y2="201"/>
+        <line x1="360" y1="230" x2="254" y2="104"/>
+      </g>
+      <g font-size="11.5" font-weight="600" text-anchor="middle">
+        <g><ellipse cx="360" cy="65" rx="60" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="360" y="69" fill="#2c5d51">Stickler</text></g>
+        <g><ellipse cx="466" cy="104" rx="60" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="466" y="108" fill="#2c5d51">Pleaser</text></g>
+        <g><ellipse cx="522" cy="201" rx="64" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="522" y="205" fill="#2c5d51">Hyper-Achiever</text></g>
+        <g><ellipse cx="503" cy="312" rx="60" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="503" y="316" fill="#2c5d51">Victim</text></g>
+        <g><ellipse cx="416" cy="385" rx="63" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="416" y="389" fill="#2c5d51">Hyper-Rational</text></g>
+        <g><ellipse cx="304" cy="385" rx="63" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="304" y="389" fill="#2c5d51">Hyper-Vigilant</text></g>
+        <g><ellipse cx="217" cy="312" rx="60" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="217" y="316" fill="#2c5d51">Restless</text></g>
+        <g><ellipse cx="198" cy="201" rx="60" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="198" y="205" fill="#2c5d51">Controller</text></g>
+        <g><ellipse cx="254" cy="104" rx="60" ry="22" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/><text x="254" y="108" fill="#2c5d51">Avoider</text></g>
+      </g>
+      <circle cx="360" cy="230" r="54" fill="#b14b39"/>
+      <text x="360" y="226" text-anchor="middle" font-size="13" font-weight="700" fill="#fff">THE</text>
+      <text x="360" y="244" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">JUDGE</text>
+    </svg>
+    <figcaption style="font-size:.82rem;color:#5b524a;margin-top:8px;font-style:italic;">The master Saboteur recruits its crew. You don't have all nine running hot — find your top two or three.</figcaption>
+  </figure>
+  <p>Here are all nine. Don't study them — <em>skim</em> them. You're hunting for the one or two that make you wince in recognition. For each, notice the <strong>signature lie</strong>: the reasonable-sounding story it tells so you'll keep it around.</p>
+
+  <table>
+    <thead><tr><th>Saboteur</th><th>Its essence</th><th>The lie it tells you</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Stickler</strong></td><td>Perfectionism, order and organization taken too far — makes you and everyone around you uptight.</td><td>"Perfectionism is always good, and it costs nothing."</td></tr>
+      <tr><td><strong>Pleaser</strong></td><td>Wins acceptance and affection by helping, rescuing and flattering — until you lose your own needs and quietly resent it.</td><td>"I please because it's good — not to win affection."</td></tr>
+      <tr><td><strong>Hyper-Achiever</strong></td><td>Self-worth wholly dependent on performance and achievement; workaholic, cut off from emotional needs.</td><td>"Self-acceptance should be conditional on what I achieve."</td></tr>
+      <tr><td><strong>Victim</strong></td><td>Emotional and temperamental to gain attention; martyr who leaves others feeling helpless or guilty.</td><td>"The martyr persona is the best way to attract care."</td></tr>
+      <tr><td><strong>Hyper-Rational</strong></td><td>Exclusive focus on the rational processing of everything — including relationships; can seem cold or arrogant.</td><td>"The rational mind is the most important intelligence."</td></tr>
+      <tr><td><strong>Hyper-Vigilant</strong></td><td>Continuous anxiety about all the dangers and everything that could go wrong; can never rest.</td><td>"The dangers are bigger than they are, and nonstop vigilance is best."</td></tr>
+      <tr><td><strong>Restless</strong></td><td>Constant search for excitement and busyness; never content with the present; chases distractions.</td><td>"Being busy means I'm living fully."</td></tr>
+      <tr><td><strong>Controller</strong></td><td>Anxiety-based need to take charge and bend others to your will; feels "in control or out of control."</td><td>"I need it to get the best out of people."</td></tr>
+      <tr><td><strong>Avoider</strong></td><td>Extreme focus on the positive and pleasant; dodges difficult tasks and conflict until things fester and erupt.</td><td>"I'm just being positive — I'm not avoiding anything."</td></tr>
+    </tbody>
+  </table>
+
+  <p>Notice the family resemblance among a few of them. The Judge, Controller, Hyper-Achiever and Stickler share one favourite lie: <em>"Without me you'd be a lazy couch potato."</em> The truth? They <strong>did</strong> push you — but your greatest successes would not have come through them.<sup><a href="#c1">1</a></sup></p>
+
+  <h2><span class="num">3</span>Pushed, or pulled?</h2>
+  <p>Here's the deepest tell that something is a Saboteur and not your wiser self. Saboteurs only have four fuels, and they're all harsh:</p>
+  <div class="call saboteur"><span class="tag">Saboteurs PUSH</span><p>They move you with <strong>anger, fear, guilt and shame.</strong> "Do it or you'll fail." "Don't stop or they'll see through you." It works — and it slowly corrodes you.</p></div>
+  <div class="call sage"><span class="tag">The Sage PULLS</span><p>Your wiser self moves you with <strong>compassion, curiosity, creativity and joy.</strong> Same action, gentler engine — and one you can actually sustain.</p></div>
+  <blockquote>"Would you rather be pushed or pulled?"<cite>— Shirzad Chamine, <em>Positive Intelligence</em></cite></blockquote>
+  <p>You don't have to answer out loud. Just keep this question handy. Whenever a voice is driving you with dread, that's an accomplice — and now you can name it.</p>
+
+  <h2><span class="num">4</span>Spot the accomplice</h2>
+  <p>A quick rep before you go hunting for your own. Read the scene and name the Saboteur at work.</p>
+
+  <div class="quiz" id="q1">
+    <p class="q">You reread the same email <strong>six times</strong>, tweaking commas, because it has to be flawless before you can hit send. Which accomplice is this?</p>
+    <button class="opt" data-ok="1">The Stickler</button>
+    <button class="opt" data-ok="0">The Avoider</button>
+    <button class="opt" data-ok="0">The Hyper-Rational</button>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <h2><span class="num">5</span>Find your top accomplices</h2>
+  <p>This is the win of the whole lesson: getting your shortlist. You can't catch a Saboteur you haven't named, so let's name yours.</p>
+
+  <div class="donow">
+    <h3>Mark the ones that made you wince</h3>
+    <p>Scroll back to the table in Section 2 and read each name slowly. You're looking for the <strong>2–3 that gave you a flicker of "...oh, that's me."</strong> Recognition usually comes with a small cringe — trust the cringe. Jot the names down (a note, the chat, the back of your hand).</p>
+    <p style="margin-bottom:0;"><strong>Want the real ranking?</strong> Take the free official assessment at <a href="https://www.positiveintelligence.com/saboteurs/" target="_blank" rel="noopener">positiveintelligence.com/saboteurs</a>. It scores all ten and ranks them for you (~10 min). Rate fast and go with first impressions — overthinking each item just lets your Saboteurs answer for you.<sup><a href="#c2">2</a></sup></p>
+  </div>
+  <div class="call note"><span class="tag">Perfectly normal</span><p>It's completely fine to have <em>different</em> top Saboteurs at work versus at home.<sup><a href="#c2">2</a></sup> The driven Hyper-Achiever at the office can be the conflict-dodging Avoider at the dinner table. Notice both — they're the same you, in different rooms.</p></div>
+
+  <div class="donow">
+    <h3>Write down your #1's exact sentence</h3>
+    <p>Pick your <strong>top accomplice</strong> and write, word for word, the sentence it actually says to you. Use its lie from the table as a starting point, then make it personal and specific:</p>
+    <p style="color:var(--ink-soft);"><em>Hyper-Achiever → "I'm only worth something if I'm crushing it. Resting means I'm falling behind."</em><br>
+    <em>Pleaser → "If I say no, they'll be disappointed in me — and I can't have that."</em></p>
+    <p style="margin-bottom:0;">Getting the lie <strong>in writing</strong> is what starts to weaken it. On the page, in your own handwriting, it stops being "the truth about me" and becomes <em>a line a pattern keeps feeding me.</em> That gap is everything.</p>
+  </div>
+
+  <div class="reveal" id="r1">
+    <button>How accomplices team up with the Judge →</button>
+    <div class="body"><div class="call note"><span class="tag">The tag-team</span><p>It runs like this: the <strong>Judge</strong> declares a verdict — <em>"you blew that."</em> Then it hands the mic to your favourite <strong>accomplice</strong> to carry it out. The Hyper-Achiever responds <em>"so work twice as hard and never stop."</em> The Victim responds <em>"so why does this always happen to me?"</em> The Avoider responds <em>"so just don't open that email."</em> Same Judge, different henchman — which is why your two or three accomplices are so worth knowing by name. Catch the accomplice, and you've caught the Judge in the act too.</p></div></div>
+  </div>
+
+  <h2><span class="num">6</span>Why this matters for <em>you</em></h2>
+  <p>These aren't abstract types — they're almost certainly behind the very thing that brought you here. If you carry <strong>work overwhelm and the edge of burnout</strong>, the Hyper-Achiever and Stickler are usually the ones running you ragged, whispering that rest is laziness and good enough is never enough. If what you feel is more like <strong>low mood, dread or anxiety</strong>, look closely at the Hyper-Vigilant (scanning for everything that could go wrong) and the Victim (replaying why things keep happening to you). You're not flawed for having these — you built them young, for good reasons. You're simply learning their names so they can stop running the show unseen.</p>
+
+  <div class="teacher">
+    <h3>I'm your teacher — ask me anything</h3>
+    <p>Torn between two Saboteurs that both feel like you? Surprised by your assessment ranking, or not sure a result fits? Tell me your top two and the exact sentence you wrote down — I'll help you hear the pattern in it. When you're ready, say <code>next</code> and I'll open <strong>Chapter 4 — The PQ Rep.</strong></p>
+  </div>
+
+  <div class="nav"><span>You are here: 3 / 6</span><span>Next → The PQ Rep</span></div>
+
+  <ol class="cites" id="cites">
+    <li id="c1">1. Saboteurs as childhood survival patterns, the nine accomplices and their lies, "don't fight — observe and label," and the Tolle "snowman" image — Chamine, <em>Positive Intelligence</em>, Ch. 3 (and the Judge, Ch. 4).</li>
+    <li id="c2">2. The free Saboteur self-assessment — rate all ten fast on first impressions (~10 min), and the note that top Saboteurs can differ at work vs. home — Ch. 3 / positiveintelligence.com/saboteurs.</li>
+  </ol>
+</div>
+
+<script>
+  // quiz
+  document.querySelectorAll('#q1 .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ok=b.dataset.ok==='1', fb=document.getElementById('fb1');
+      document.querySelectorAll('#q1 .opt').forEach(function(x){x.disabled=true;});
+      b.classList.add(ok?'right':'wrong');
+      document.querySelector('#q1 .opt[data-ok="1"]').classList.add('right');
+      fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML=ok
+        ? '✓ Yes — that\'s the Stickler. Perfectionism and order taken too far, until "good enough" never is. Its lie: that perfectionism is always good and costs nothing. (Notice the cost it just charged you: time, and a knot in your stomach.)'
+        : 'Close, but this one\'s the Stickler — perfectionism and order taken too far, so the email can never be quite flawless enough to send. The Avoider would dodge the email entirely; the Hyper-Rational would strip out the feeling, not polish the punctuation.';
+    });
+  });
+  // reveal
+  var r=document.getElementById('r1');
+  r.querySelector('button').addEventListener('click',function(){r.classList.add('open');});
+</script>
+</body>
+</html>

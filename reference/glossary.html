@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glossary — Positive Intelligence</title>
+<!-- ===================================================================
+PQ COURSE DESIGN SYSTEM  — embed this <style> block VERBATIM in every
+lesson and reference card so the whole course looks like one object.
+Palette: parchment bg, charcoal ink, sage green (Sage), clay red
+(Saboteur), amber (highlight). Serif display + clean sans body.
+==================================================================== -->
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+<!-- ---- glossary-specific helpers (definition list) ---- -->
+<style>
+  dl.gloss{margin:18px 0;}
+  dl.gloss dt{font-family:var(--serif);font-weight:600;font-size:1.08rem;color:var(--ink);
+    margin:0;padding-top:4px;}
+  dl.gloss dd{margin:4px 0 0;padding:0 0 16px;border-bottom:1px solid var(--line);
+    color:var(--ink-soft);font-size:.98rem;}
+  dl.gloss dd:last-child{border-bottom:0;}
+  dt .badge{font-family:var(--sans);font-size:.62rem;font-weight:700;text-transform:uppercase;
+    letter-spacing:.1em;padding:2px 8px;border-radius:30px;margin-left:8px;vertical-align:middle;
+    border:1px solid var(--line);}
+  .badge.bsage{background:var(--sage-bg);color:var(--sage-deep);border-color:var(--sage);}
+  .badge.bsab{background:var(--clay-bg);color:var(--clay);border-color:var(--clay);}
+  .badge.bamb{background:var(--amber-bg);color:var(--amber);border-color:var(--amber);}
+  .toc{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0 6px;}
+  .toc a{text-decoration:none;background:var(--bg2);border:1px solid var(--line);border-radius:30px;
+    padding:6px 14px;font-size:.82rem;font-weight:600;color:var(--sage-deep);}
+  .toc a:hover{background:var(--sage-bg);border-color:var(--sage);}
+  dd b{color:var(--ink);}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Positive Intelligence · Reference</p>
+    <h1>Glossary</h1>
+    <p>The shared vocabulary of the practice.</p>
+    <div class="meta">
+      <span>◆ 5 groups</span>
+      <span>◆ 40+ terms</span>
+      <span>◆ Print-ready</span>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="Sections">
+    <a href="#core">Core</a>
+    <a href="#saboteurs">Saboteurs</a>
+    <a href="#sage">Sage</a>
+    <a href="#practice">Practice</a>
+    <a href="#brain">Brain &amp; Progress</a>
+  </nav>
+
+  <!-- ============ CORE ============ -->
+  <h2 id="core"><span class="num">1</span>Core Concepts</h2>
+  <div class="card">
+    <dl class="gloss">
+
+      <dt>Positive Intelligence (PQ)</dt>
+      <dd>The percentage of time your mind acts as your <b>friend</b> rather than your <b>enemy</b>. As Chamine puts it: "Your mind is your best friend, but it is also your worst enemy."</dd>
+
+      <dt>PQ Score</dt>
+      <dd>A 0–100 measure of the proportion of <b>Sage-generated</b> feelings versus <b>Saboteur-generated</b> feelings in a typical day. Neutral time isn't counted.</dd>
+
+      <dt>The 75 Tipping Point</dt>
+      <dd>The critical threshold (research value 74.4). Above 75 you are uplifted by a net-positive vortex; below it you are dragged down. <b>80% of people and teams score below 75.</b></dd>
+
+      <dt>Why 75, Not 50</dt>
+      <dd>The brain is biased toward survival and amplifies the negative, so you need roughly <b>three positives per negative</b> (the 3:1 ratio, after Fredrickson) just to break even.</dd>
+
+      <dt>Achievement = Potential × PQ</dt>
+      <dd>The core equation: your results are your potential multiplied by your Positive Intelligence. The fastest lever to pull is <b>PQ</b>, not raw potential.</dd>
+
+    </dl>
+  </div>
+
+  <!-- ============ SABOTEURS ============ -->
+  <h2 id="saboteurs"><span class="num">2</span>The Saboteurs</h2>
+  <div class="card">
+    <dl class="gloss">
+
+      <dt>Saboteurs <span class="badge bsab">Enemy</span></dt>
+      <dd>Automatic, habitual mind patterns — each with its own voice and beliefs — that work against your best interest. They are universal, built in childhood for survival, and no longer needed. Their greatest damage is convincing you that <b>"they are you."</b></dd>
+
+      <dt>The Judge — Master Saboteur <span class="badge bsab">Master</span></dt>
+      <dd>The universal Saboteur (everyone has it) that finds fault with <b>self, others, and circumstances</b>, generating most of our anxiety, stress, anger, shame, and guilt. It masquerades as the "tough-love voice of reason." It rules the Survivor Brain.</dd>
+
+      <dt>Accomplice Saboteurs</dt>
+      <dd>The Judge's nine helpers, each a distinct pattern with its own characteristic lie. Each person tends to have a few dominant accomplices that the Judge recruits.</dd>
+
+      <dt>Discern vs. Judge</dt>
+      <dd><b>Discernment</b> states neutral facts ("he's been late five times"); <b>judging</b> adds negative emotion. "If you are feeling upset, disappointed, anxious, or resentful, you are judging." Your distress comes not from what happened but from the Judge's reaction to it.</dd>
+
+      <dt>Push vs. Pull</dt>
+      <dd>Saboteurs <b>push</b> you with anger, fear, guilt, and shame; the Sage <b>pulls</b> you with compassion, curiosity, creativity, and joy. "Would you rather be pushed or pulled?"</dd>
+
+      <dt>Observe &amp; Label</dt>
+      <dd>The way to weaken a Saboteur — not by fighting it (that's just the Judge again) but by naming it out loud ("Oh, the Judge is back, saying I'm going to fail"), like stamping a passport.</dd>
+
+    </dl>
+  </div>
+
+  <h3>The Nine Accomplices</h3>
+  <div class="card">
+    <dl class="gloss">
+
+      <dt>Stickler</dt>
+      <dd>Perfectionism, order, and organization taken too far; makes you and everyone around you uptight. <b>Lie:</b> perfectionism is always good and costs nothing.</dd>
+
+      <dt>Pleaser</dt>
+      <dd>Wins acceptance and affection by helping, pleasing, rescuing, or flattering — losing sight of your own needs and breeding resentment. <b>Lie:</b> "I please because it's good," denying it's to win affection.</dd>
+
+      <dt>Hyper-Achiever</dt>
+      <dd>Makes self-worth dependent on performance and achievement; workaholic and cut off from emotional needs. <b>Lie:</b> self-acceptance should be conditional on performance.</dd>
+
+      <dt>Victim</dt>
+      <dd>Becomes emotional and temperamental to gain attention and affection; plays the martyr while leaving others feeling helpless or guilty. <b>Lie:</b> the martyr persona is the best way to attract care.</dd>
+
+      <dt>Hyper-Rational</dt>
+      <dd>Focuses exclusively on the rational processing of everything, including relationships; comes across as cold or arrogant. <b>Lie:</b> the rational mind is the most important intelligence.</dd>
+
+      <dt>Hyper-Vigilant</dt>
+      <dd>Continuous anxiety about all the dangers and everything that could go wrong; can never rest. <b>Lie:</b> dangers are bigger than they are, and nonstop vigilance is best.</dd>
+
+      <dt>Restless</dt>
+      <dd>A constant search for excitement and busyness; never content with the now, always seeking the next distraction. <b>Lie:</b> being busy equals living fully (and so it misses life as it happens).</dd>
+
+      <dt>Controller</dt>
+      <dd>An anxiety-based need to take charge and bend others to your will; lives in "in control or out of control." <b>Lie:</b> you need it to get the best out of people.</dd>
+
+      <dt>Avoider</dt>
+      <dd>Extreme focus on the positive and pleasant; avoids difficult tasks and conflict, leading to procrastination and festering conflicts that eventually erupt. <b>Lie:</b> "I'm being positive, not avoiding."</dd>
+
+    </dl>
+  </div>
+
+  <!-- ============ SAGE ============ -->
+  <h2 id="sage"><span class="num">3</span>The Sage</h2>
+  <div class="card">
+    <dl class="gloss">
+
+      <dt>The Sage <span class="badge bsage">Friend</span></dt>
+      <dd>The part of you, fueled by the PQ Brain, that meets life with compassion, curiosity, creativity, and clear-eyed action — the counterforce to the Judge and its accomplices.</dd>
+
+      <dt>Sage Perspective (Gift &amp; Opportunity)</dt>
+      <dd>The stance that <b>every</b> challenge "is either already a gift and opportunity or could be actively turned into one." The word <em>every</em> removes the loophole; it is an active, not passive, perspective.</dd>
+
+      <dt>Power Game</dt>
+      <dd>A quick mental exercise used to strengthen and access each Sage power on demand.</dd>
+
+      <dt>Three-Gifts Technique <span class="badge bsage">Technique</span></dt>
+      <dd>When facing a bad situation, generate <b>at least three</b> scenarios in which it could become a gift or opportunity (over any time frame) — or simply let it go with no residue.</dd>
+
+    </dl>
+  </div>
+
+  <h3>The Five Sage Powers</h3>
+  <div class="card">
+    <dl class="gloss">
+
+      <dt>Empathize</dt>
+      <dd>Appreciation, compassion, and forgiveness — for self and others; the antidote to the Judge, used when emotional reserves are low. <b>Game — "Visualize the Child":</b> picture yourself or the other as a five-year-old radiating Sage essence.</dd>
+
+      <dt>Explore</dt>
+      <dd>Curiosity, openness, and wonder — "what more can I discover?" <b>Game — "Fascinated Anthropologist":</b> observe what simply is without judging or controlling; in conflict, drop your grievances for three minutes and get fascinated with why the other feels exactly as they do.</dd>
+
+      <dt>Innovate</dt>
+      <dd>Inventing what isn't yet — "what's a whole new way to do this?" Its killer is evaluation during ideation; the aim is <b>volume</b>, not quality. <b>Game — "Yes… and…":</b> appreciate each idea before generating the next.</dd>
+
+      <dt>Navigate</dt>
+      <dd>Choosing by your internal compass of deeply held values, meaning, and purpose (the fog-and-compass metaphor). <b>Game — "Flash Forward":</b> imagine yourself at the end of your life looking back — what do you wish you'd chosen?</dd>
+
+      <dt>Activate</dt>
+      <dd>Pure, focused action with no Saboteur distraction — a Jedi/martial-arts calm that explains "choking" under pressure. <b>Game — "Preempt the Saboteurs":</b> anticipate how your top Saboteurs will try to sabotage the action so you can intercept them.</dd>
+
+    </dl>
+    <div class="call sage">
+      <span class="tag">Note</span>
+      <p>Not every challenge needs all five powers: "If the house is on fire, you will probably want to just Activate your intention to run."</p>
+    </div>
+  </div>
+
+  <!-- ============ PRACTICE ============ -->
+  <h2 id="practice"><span class="num">4</span>Practice &amp; Self-Command</h2>
+  <div class="card">
+    <dl class="gloss">
+
+      <dt>PQ Rep</dt>
+      <dd>The basic unit of practice: shifting attention to your body or any of the five senses for <b>at least 10 seconds</b> (about three breaths). It requires the MPFC and right brain and lays down new neural pathways that persist, like a muscle.</dd>
+
+      <dt>100 Reps a Day</dt>
+      <dd>The daily target — the "10,000 steps" of the mind. Rep opportunities are everywhere: brushing teeth, showering, exercising, eating, listening to one instrument, or fully feeling a loved one's presence.</dd>
+
+      <dt>PQ Gym</dt>
+      <dd>A 5–15 minute daily session of eyes-closed, intensive reps (guided by audio). Even 15 minutes that drifts half the time still yields roughly 45 reps.</dd>
+
+      <dt>Self-Command</dt>
+      <dd>The act of redirecting attention — a PQ rep — that strengthens the PQ Brain and quiets the Survivor Brain. The final move in the self-command loop.</dd>
+
+      <dt>Saboteur Interceptor</dt>
+      <dd>The first part of the self-command loop: catching and <b>labeling</b> a Saboteur ("there goes the Judge"). This self-observation engages the MPFC against the Survivor Brain — and each catch both gives a 10-second rep and starves the Saboteur.</dd>
+
+      <dt>PQ Vortex</dt>
+      <dd>The self-reinforcing momentum of your mental state. The <b>vicious cycle</b> (Survivor): a loss triggers the Judge calling it "bad," which recruits an accomplice and perpetuates the problem. The <b>virtuous cycle</b> (PQ): positive emotion releases serotonin and dopamine, fueling connection, big-picture thinking, and creativity.</dd>
+
+      <dt>Push vs. Pull</dt>
+      <dd>The motivational signature of each mode: Saboteurs <b>push</b> through anger, fear, guilt, and shame; the Sage <b>pulls</b> through compassion, curiosity, creativity, and joy.</dd>
+
+      <dt>Observe &amp; Label</dt>
+      <dd>Naming a Saboteur the moment it speaks, rather than fighting or believing it — the practical skill at the heart of weakening Saboteurs.</dd>
+
+    </dl>
+  </div>
+
+  <!-- ============ BRAIN & PROGRESS ============ -->
+  <h2 id="brain"><span class="num">5</span>Brain &amp; Progress</h2>
+  <div class="card">
+    <dl class="gloss">
+
+      <dt>PQ Brain</dt>
+      <dd>The brain regions that fuel the Sage — the <b>middle prefrontal cortex</b>, the Empathy Circuitry, and the right brain. Source of compassion, creativity, and big-picture thinking.</dd>
+
+      <dt>Survivor Brain</dt>
+      <dd>The brain stem and limbic system (mostly the left hemisphere) that fuel the Saboteurs. "The Judge rules the Survivor Brain." The goal is to move it "from the captain's seat to the copilot's seat."</dd>
+
+      <dt>Middle Prefrontal Cortex (MPFC)</dt>
+      <dd>The central PQ Brain region engaged by PQ reps and by self-observation. Strengthening it is the neurological aim of the practice — "happiness is an inside game, literally and neurochemically."</dd>
+
+      <dt>The 21 × 100 Plan <span class="badge bamb">Plan</span></dt>
+      <dd>The habit-forming protocol: <b>100 PQ reps a day for 21 consecutive days</b> (after Maxwell Maltz's 21-days-to-a-habit). Chamine has never seen anyone complete it without "substantial and often life-changing improvements."</dd>
+
+    </dl>
+  </div>
+
+  <blockquote>
+    Your distress is not caused by what happened; it's caused by your Judge's reaction to it.
+    <cite>— Shirzad Chamine, <em>Positive Intelligence</em></cite>
+  </blockquote>
+
+  <div class="teacher">
+    <h3>How to use this glossary</h3>
+    <p>These definitions are canonical for the course. When a lesson uses a term — <code>PQ rep</code>, <code>the Judge</code>, <code>the 75 tipping point</code> — it means exactly what is written here. Skim the section tabs above to jump; print to keep it at your desk.</p>
+  </div>
+
+</div>
+</body>
+</html>

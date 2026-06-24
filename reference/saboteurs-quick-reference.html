@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The 10 Saboteurs — Quick Reference · Positive Intelligence</title>
+<!-- ===================================================================
+PQ COURSE DESIGN SYSTEM  — embed this <style> block VERBATIM in every
+lesson and reference card so the whole course looks like one object.
+Palette: parchment bg, charcoal ink, sage green (Sage), clay red
+(Saboteur), amber (highlight). Serif display + clean sans body.
+==================================================================== -->
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+<!-- extra print-fidelity rules for this reference card -->
+<style>
+  tr{break-inside:avoid;}
+  thead{display:table-header-group;}
+  .sab-name{font-weight:700;color:var(--clay);white-space:nowrap;}
+  .sab-name.master{color:var(--sage-deep);}
+  td .lie{color:var(--ink-soft);}
+  .fronts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:14px 0 4px;}
+  .fronts .front{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px;}
+  .fronts .front b{display:block;font-family:var(--serif);font-size:1rem;color:var(--clay);margin-bottom:4px;}
+  .fronts .front span{font-size:.88rem;color:var(--ink-soft);}
+  @media(max-width:560px){.fronts{grid-template-columns:1fr;}}
+  @media print{.fronts .front,.sab-name,.sab-name.master,td .lie{-webkit-print-color-adjust:exact;print-color-adjust:exact;}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Positive Intelligence · Reference Card</p>
+    <h1>The 10 Saboteurs</h1>
+    <p>Catch them. Name them. Let them go.</p>
+  </header>
+
+  <p class="lead">Saboteurs are <strong>automatic mind-patterns</strong> — habitual voices, built in childhood for survival, now working against your best interest. Their greatest trick is convincing you that they <em>are</em> you. The move is always the same: <strong>OBSERVE &amp; LABEL</strong> them ("Ah — the Judge is back"). Don't fight them. Fighting them <em>is</em> the Judge.</p>
+
+  <!-- ===== THE JUDGE ===== -->
+  <h2>The Judge — Master Saboteur</h2>
+
+  <div class="call saboteur">
+    <span class="tag">Everyone has it</span>
+    <p>The Judge is the universal Saboteur and the source of most of your anxiety, stress, anger, disappointment, shame, and guilt. It masquerades as the "tough-love voice of reason," whispering that <strong>without it you'd be lazy and unambitious.</strong> It finds fault on three fronts:</p>
+  </div>
+
+  <div class="fronts">
+    <div class="front">
+      <b>Judge SELF</b>
+      <span>The lie of conditional love — worth must be earned. The antidote: "It's because I am me."</span>
+    </div>
+    <div class="front">
+      <b>Judge OTHERS</b>
+      <span>The root of all conflict. Self-fulfilling: your Judge triggers their Saboteurs, then claims "proof."</span>
+    </div>
+    <div class="front">
+      <b>Judge CIRCUMSTANCES</b>
+      <span>"You'll be happy when…" — a moving target, a mirage that always retreats.</span>
+    </div>
+  </div>
+
+  <div class="call note">
+    <span class="tag">The Judge-vs-Discern test</span>
+    <p><strong>Discernment</strong> states neutral facts ("he's been late five times"). <strong>Judging</strong> adds negative emotion on top. The tell is simple:</p>
+    <p><strong>"If you are feeling upset, disappointed, anxious, or resentful — you are judging."</strong> Your distress isn't caused by what happened; it's caused by your Judge's <em>reaction</em> to it.</p>
+  </div>
+
+  <!-- ===== THE TABLE ===== -->
+  <h2>All 10 Saboteurs at a Glance</h2>
+  <p>The Judge rules; the other nine are its accomplices, each with a distinct voice and its own signature lie.</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th style="width:22%">Saboteur</th>
+        <th style="width:40%">What it does</th>
+        <th style="width:38%">Its signature lie</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><span class="sab-name master">Judge</span></td>
+        <td>Finds fault with self, others, and circumstances; generates most of your distress.</td>
+        <td class="lie">"Without me, you'd be lazy and unambitious — I'm just the voice of reason."</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Stickler</span></td>
+        <td>Perfectionism, order, and organization taken too far; makes you and others uptight.</td>
+        <td class="lie">"Perfectionism is always good — and it costs nothing."</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Pleaser</span></td>
+        <td>Wins acceptance and affection by helping, rescuing, and flattering; loses own needs, breeds resentment.</td>
+        <td class="lie">"I please because it's good" — denying it's to win affection.</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Hyper-Achiever</span></td>
+        <td>Ties self-worth to performance and achievement; workaholic, cut off from emotional needs.</td>
+        <td class="lie">"Self-acceptance should be conditional on performance."</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Victim</span></td>
+        <td>Turns emotional and temperamental to gain attention; plays martyr; leaves others feeling helpless or guilty.</td>
+        <td class="lie">"The martyr persona is the best way to attract care."</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Hyper-Rational</span></td>
+        <td>Processes everything — including relationships — purely through reason; comes across cold and arrogant.</td>
+        <td class="lie">"The rational mind is the most important intelligence."</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Hyper-Vigilant</span></td>
+        <td>Continuous anxiety about every danger and what could go wrong; can never rest.</td>
+        <td class="lie">"The dangers are bigger than they are — and nonstop vigilance is best."</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Restless</span></td>
+        <td>Constant search for excitement and busyness; never content with now; chases distractions.</td>
+        <td class="lie">"Being busy equals living fully" — while life happens unnoticed.</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Controller</span></td>
+        <td>Anxiety-based need to take charge and bend others to your will; "in control or out of control."</td>
+        <td class="lie">"You need me to get the best out of people."</td>
+      </tr>
+      <tr>
+        <td><span class="sab-name">Avoider</span></td>
+        <td>Extreme focus on the pleasant; dodges difficult tasks and conflict; procrastinates until things erupt.</td>
+        <td class="lie">"I'm being positive — not avoiding."</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <!-- ===== PUSH VS PULL ===== -->
+  <div class="call sage">
+    <span class="tag">Push vs Pull</span>
+    <p>Saboteurs <strong>push</strong> you through fear, guilt, anger, and shame. The Sage <strong>pulls</strong> you through compassion, curiosity, creativity, and joy. Both can move you — but only one leaves you whole.</p>
+    <p><strong>"Would you rather be pushed, or pulled?"</strong></p>
+  </div>
+
+  <p class="cites" style="text-align:center;border-top:1px solid var(--line);">
+    Take the free assessment — rate all 10 in about 10 minutes — at <a href="https://www.positiveintelligence.com/saboteurs">positiveintelligence.com/saboteurs</a>.<br>
+    Source: Shirzad Chamine, <em>Positive Intelligence</em>, Chapters 3–4.
+  </p>
+
+</div>
+</body>
+</html>

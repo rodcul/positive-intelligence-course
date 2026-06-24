@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ · Lesson 6 — Your Daily PQ Habit</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Positive Intelligence · Chapter 6 of 6</p>
+    <h1>Your Daily PQ Habit</h1>
+    <p>Everything you've learned, assembled into one loop you can run for life.</p>
+    <div class="meta"><span>⏱ ~10 min</span><span>🎯 Build your 21-day plan</span><span>✋ Commit</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i></div>
+
+  <p class="lead">You've reached the last chapter — and the most important one, because this is where the course stops being something you <em>read</em> and becomes something you <em>do.</em> The good news: you already hold every piece. Today we snap them together into one small, repeatable move, and you'll leave with a written plan and a 21-day commitment.</p>
+
+  <h2><span class="num">1</span>The whole method, in three beats</h2>
+  <figure style="margin:24px 0;text-align:center;">
+    <svg viewBox="0 0 720 330" style="width:100%;max-width:560px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" role="img" aria-label="The Self-Command loop: Intercept the Saboteur, Shift with a PQ rep, then respond as the Sage — repeating.">
+      <defs><marker id="ar6" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#8a7d70"/></marker></defs>
+      <path d="M389 105 Q 480 120 431 178" fill="none" stroke="#8a7d70" stroke-width="2.4" marker-end="url(#ar6)"/>
+      <path d="M402 228 Q 360 286 318 228" fill="none" stroke="#8a7d70" stroke-width="2.4" marker-end="url(#ar6)"/>
+      <path d="M289 178 Q 240 120 331 105" fill="none" stroke="#8a7d70" stroke-width="2.4" marker-end="url(#ar6)"/>
+      <g text-anchor="middle">
+        <circle cx="360" cy="55" r="58" fill="#b14b39"/>
+        <text x="360" y="46" font-size="18" font-weight="800" fill="#fff">1</text>
+        <text x="360" y="66" font-size="13" font-weight="700" fill="#fff">INTERCEPT</text>
+        <text x="360" y="83" font-size="9.5" fill="#f6e7e2">catch &amp; label</text>
+        <circle cx="460" cy="228" r="58" fill="#c2872a"/>
+        <text x="460" y="219" font-size="18" font-weight="800" fill="#fff">2</text>
+        <text x="460" y="239" font-size="13" font-weight="700" fill="#fff">SHIFT</text>
+        <text x="460" y="256" font-size="9.5" fill="#f7ecd6">10-sec PQ rep</text>
+        <circle cx="260" cy="228" r="58" fill="#3f7d6e"/>
+        <text x="260" y="219" font-size="18" font-weight="800" fill="#fff">3</text>
+        <text x="260" y="239" font-size="13" font-weight="700" fill="#fff">SAGE</text>
+        <text x="260" y="256" font-size="9.5" fill="#e7f0ec">gift &amp; opportunity</text>
+      </g>
+    </svg>
+    <figcaption style="font-size:.82rem;color:#5b524a;margin-top:8px;font-style:italic;">One catch, one breath, one wiser response — then around again. The whole course lives in this loop.</figcaption>
+  </figure>
+  <p>Underneath everything in this course is a single loop Chamine calls <strong>Self-Command.</strong><sup><a href="#c1">1</a></sup> It runs in seconds, anywhere, with no equipment. Three beats:</p>
+
+  <div class="card">
+    <div class="call saboteur"><span class="tag">Beat 1 · Intercept</span><p><strong>Catch and label the Saboteur.</strong> The moment you feel that familiar tightening, you name it: <em>"there goes the Judge,"</em> or <em>"the Hyper-Achiever is back."</em> That act of self-observation hands the wheel to your PQ Brain instead of your Survivor Brain.</p></div>
+    <div class="call note"><span class="tag">Beat 2 · Shift</span><p><strong>Do a 10-second PQ rep.</strong> Drop your full attention into your body or one of your senses for about three breaths — fingertips, the soles of your feet, one sound in the room. This quiets the Survivor Brain and strengthens the muscle that runs the whole system.</p></div>
+    <div class="call sage"><span class="tag">Beat 3 · Sage</span><p><strong>Respond from gift and opportunity.</strong> Now, clear-headed, you ask the Sage's question — <em>"where's the gift or opportunity here?"</em> — or reach for one of the five Sage powers: Empathize, Explore, Innovate, Navigate, Activate.</p></div>
+  </div>
+
+  <p>That's it. <strong>Intercept → Shift → Sage.</strong> One catch, one breath, one wiser response. Notice that the five chapters you just finished each handed you one piece of this loop:</p>
+
+  <table>
+    <tr><th>Chapter</th><th>What it gave you</th><th>Beat it powers</th></tr>
+    <tr><td>1 — Friend or Enemy?</td><td>The detector: your feelings reveal who's driving</td><td>Intercept</td></tr>
+    <tr><td>2 — Meet Your Judge</td><td>The Saboteur to catch first, and its 9 accomplices</td><td>Intercept</td></tr>
+    <tr><td>3 — The Sage</td><td>The gift-and-opportunity stance + Three-Gifts</td><td>Sage</td></tr>
+    <tr><td>4 — PQ Reps</td><td>The 10-second shift that rewires the brain</td><td>Shift</td></tr>
+    <tr><td>5 — The Five Powers</td><td>The wiser responses to choose from</td><td>Sage</td></tr>
+  </table>
+
+  <div class="quiz" id="q1">
+    <p class="q">Quick check — in the Self-Command loop, what does a <strong>PQ rep</strong> do?</p>
+    <button class="opt" data-ok="0">It's how you analyze which Saboteur is talking.</button>
+    <button class="opt" data-ok="1">It's the Shift — 10 seconds of attention on body or senses that quiets the Survivor Brain and strengthens the PQ Brain.</button>
+    <button class="opt" data-ok="0">It's a long meditation you do once a week.</button>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <h2><span class="num">2</span>The PQ Vortex: why small reps tip the whole day</h2>
+  <figure style="margin:24px 0;text-align:center;">
+    <svg viewBox="0 0 720 320" style="width:100%;max-width:680px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" role="img" aria-label="Two vortices. Below 75 a vicious cycle spins downward; above 75 a virtuous cycle spins upward.">
+      <defs>
+        <marker id="vd" markerWidth="11" markerHeight="11" refX="5.5" refY="9" orient="auto"><path d="M0 0 L11 0 L5.5 10 z" fill="#b14b39"/></marker>
+        <marker id="vu" markerWidth="11" markerHeight="11" refX="5.5" refY="1" orient="auto"><path d="M0 10 L11 10 L5.5 0 z" fill="#3f7d6e"/></marker>
+      </defs>
+      <g>
+        <rect x="34" y="40" width="312" height="262" rx="16" fill="#f6e7e2" stroke="#b14b39" stroke-width="1.5"/>
+        <text x="190" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b14b39">BELOW 75 · vicious vortex</text>
+        <path d="M312 92 C300 150 300 210 300 256" fill="none" stroke="#b14b39" stroke-width="2.4" marker-end="url(#vd)"/>
+        <g text-anchor="middle" font-size="12">
+          <rect x="64" y="84" width="200" height="40" rx="10" fill="#fffdf9" stroke="#e2cfc7"/><text x="164" y="108" fill="#2a2521">loss → Judge: "this is bad"</text>
+          <rect x="64" y="142" width="200" height="40" rx="10" fill="#fffdf9" stroke="#e2cfc7"/><text x="164" y="166" fill="#2a2521">triggers an accomplice</text>
+          <rect x="64" y="200" width="200" height="48" rx="10" fill="#fffdf9" stroke="#e2cfc7"/><text x="164" y="220" fill="#2a2521">problem worsens →</text><text x="164" y="238" fill="#2a2521">feeds the Judge</text>
+        </g>
+        <text x="190" y="290" text-anchor="middle" font-size="11" fill="#b14b39" font-style="italic">pulls you down, and to stay</text>
+      </g>
+      <g>
+        <rect x="374" y="40" width="312" height="262" rx="16" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="1.5"/>
+        <text x="530" y="68" text-anchor="middle" font-size="13.5" font-weight="700" fill="#2c5d51">ABOVE 75 · virtuous vortex</text>
+        <path d="M408 256 C420 200 420 140 420 92" fill="none" stroke="#3f7d6e" stroke-width="2.4" marker-end="url(#vu)"/>
+        <g text-anchor="middle" font-size="12">
+          <rect x="456" y="200" width="200" height="48" rx="10" fill="#fffdf9" stroke="#cfe0d8"/><text x="556" y="220" fill="#2a2521">a PQ rep or</text><text x="556" y="238" fill="#2a2521">a small win</text>
+          <rect x="456" y="142" width="200" height="40" rx="10" fill="#fffdf9" stroke="#cfe0d8"/><text x="556" y="166" fill="#2a2521">serotonin + dopamine</text>
+          <rect x="456" y="84" width="200" height="40" rx="10" fill="#fffdf9" stroke="#cfe0d8"/><text x="556" y="108" fill="#2a2521">open, creative, connected</text>
+        </g>
+        <text x="530" y="290" text-anchor="middle" font-size="11" fill="#2c5d51" font-style="italic">lifts you up, and to stay</text>
+      </g>
+    </svg>
+    <figcaption style="font-size:.82rem;color:#5b524a;margin-top:8px;font-style:italic;">A label takes air out of the left spiral; a rep nudges you toward the right one. That's how you cross 75.</figcaption>
+  </figure>
+  <p>Why does a habit this small matter so much? Because your mind doesn't sit still at a number — it spins. Chamine calls it the <strong>PQ Vortex</strong>,<sup><a href="#c2">2</a></sup> and there are two of them. Which one you're in is decided around the <strong>tipping point of 75.</strong></p>
+
+  <div class="call saboteur"><span class="tag">Below 75 · The vicious vortex (pushed down)</span><p>Something goes wrong → your <strong>Judge</strong> labels it "bad" → that triggers an accomplice (the Controller grips, the Avoider hides, the Victim sinks) → which <em>perpetuates the very problem</em> → which feeds the Judge more evidence. Cortisol narrows your mind to the threat. The vortex spins downward, and it pulls you to stay.</p></div>
+
+  <div class="call sage"><span class="tag">Above 75 · The virtuous vortex (pulled up)</span><p>A positive emotion releases <strong>serotonin and dopamine</strong> → which open you to connection, the big picture, and creativity → which generate more good outcomes → which produce more positive emotion. This vortex spins <em>upward</em>, and it pulls you to stay too.</p></div>
+
+  <p>Here's the sobering part: <strong>only 20% of people score above 75.</strong> Most live inside the downward vortex without ever naming it. But you don't change vortices by trying to feel better — you change them with the two moves you now own: <strong>labeling a Saboteur</strong> takes a little air out of the vicious spin, and <strong>a PQ rep</strong> nudges you toward the virtuous one. Reps and labels are literally how you cross the line.</p>
+
+  <blockquote>"Happiness is an inside game, literally and neurochemically."<cite>— Shirzad Chamine, <em>Positive Intelligence</em></cite></blockquote>
+
+  <h2><span class="num">3</span>The 21 × 100 plan</h2>
+  <p>So how much practice tips the scales? Chamine gives one clean prescription: <strong>100 PQ reps a day, for 21 consecutive days.</strong><sup><a href="#c3">3</a></sup> The number 21 isn't arbitrary — it comes from plastic surgeon Maxwell Maltz, who observed it takes about <strong>21 days to lay down a new neural pathway</strong> and make a new behavior feel natural.<sup><a href="#c4">4</a></sup></p>
+
+  <p>Chamine's claim about this protocol is striking, and he states it plainly:</p>
+  <blockquote>He has "never seen anyone do it without substantial and often life-changing improvements."<cite>— on the 21-day, 100-reps-a-day practice</cite></blockquote>
+
+  <div class="call note"><span class="tag">"100 reps?! I don't have time."</span><p>You do — and it's less than you think. A rep is 10 seconds. <strong>100 reps is about 15–17 honest minutes</strong>, and almost none of it is extra time. It's <em>stolen from moments already happening</em>: the shower, brushing your teeth, the walk to the car, washing your hands, the song in your headphones — and every single time you catch your Judge. You're not adding 17 minutes to your day. You're paying attention during 17 minutes you were going to spend anyway.</p></div>
+
+  <div class="reveal" id="r1">
+    <button>Show me where 100 reps hides in an ordinary day →</button>
+    <div class="body">
+      <div class="card">
+        <p style="margin:0 0 10px;">A rough map — your day will differ, and that's the point:</p>
+        <div class="chips">
+          <span class="chip">🚿 Shower ≈ 15</span>
+          <span class="chip">🪥 Teeth, AM + PM ≈ 10</span>
+          <span class="chip">🚻 Each bathroom visit ≈ 5 each</span>
+          <span class="chip">🚶 A walk ≈ 15</span>
+          <span class="chip">🎧 One song, one instrument ≈ 10</span>
+          <span class="chip">🍽 A few mindful bites ≈ 10</span>
+          <span class="chip">⚖️ Every Judge you catch ≈ 1 each</span>
+          <span class="chip">🧘 One PQ Gym session ≈ 30+</span>
+        </div>
+        <p style="margin:10px 0 0;">Two of those rows alone clear half your target. The Saboteur catches are the best ones: each catch <em>both</em> earns a rep <em>and</em> starves the Saboteur — Chamine calls it channeling your Saboteur's energy into its own demise.</p>
+      </div>
+    </div>
+  </div>
+
+  <h2><span class="num">4</span>Do it now — build your daily plan</h2>
+  <p>This is the heart of the lesson. A habit survives when it's <strong>anchored to things you already do.</strong> Below, tick the anchors you'll actually use. Pick three or four you can't forget — don't pick all of them. Then write them somewhere you'll see tomorrow morning.</p>
+
+  <div class="donow">
+    <h3>Pick your PQ anchors</h3>
+    <p>Tap each anchor you commit to. Aim for a realistic set that adds up toward 100 reps — your honest plan beats a perfect one.</p>
+    <ul class="check" id="plan">
+      <li data-reps="15"><span>🚿 <strong>Morning shower reps</strong> — eyes closed, attention on one sensation (the water, the warmth, the sound)</span></li>
+      <li data-reps="15"><span>🚻 <strong>A mindful minute each bathroom visit</strong> — your built-in "rest stop" reminder</span></li>
+      <li data-reps="20"><span>⚖️ <strong>A rep every time I catch my Judge</strong> — label it, then one breath into the body</span></li>
+      <li data-reps="30"><span>🧘 <strong>A 5–15 min eyes-closed "PQ Gym" session</strong> — guided or silent intensive reps</span></li>
+      <li data-reps="10"><span>🚶 <strong>One walk, fully in my body</strong> — feet, breath, air on skin</span></li>
+      <li data-reps="10"><span>🌙 <strong>End of day: one Three-Gifts on the hardest moment</strong> — three ways it could be a gift</span></li>
+    </ul>
+    <div class="card" style="text-align:center;margin-top:14px;">
+      <p style="margin:0;">Your plan currently totals roughly</p>
+      <div style="font-family:var(--serif);font-size:2.6rem;color:var(--sage-deep);font-weight:600;" id="reptotal">0</div>
+      <p style="margin:0;font-size:.92rem;color:var(--ink-soft);" id="repmsg">reps per day — tap a few anchors above to build toward 100.</p>
+    </div>
+    <p style="margin-bottom:0;color:var(--ink-soft);font-size:.92rem;">Write your chosen anchors on a sticky note, in your phone, or tell me — and I'll hold the plan for you.</p>
+  </div>
+
+  <h2><span class="num">5</span>Make the commitment</h2>
+  <p>A plan becomes a practice the moment you decide. Not "I'll try." Just <strong>21 days</strong> — short enough to picture the finish, long enough to lay down the pathway. You're not promising to be perfect. You're promising to show up and do a few reps, catch a few Judges, and start fresh on any day you forget.</p>
+
+  <div class="card" style="text-align:center;" id="commitbox">
+    <p style="margin:0 0 14px;font-family:var(--serif);font-size:1.2rem;color:var(--ink);">I'll practice my PQ habit for the next 21 days.</p>
+    <button id="commit" style="background:var(--clay);color:#fff;border:0;border-radius:30px;padding:14px 34px;font:inherit;font-weight:700;cursor:pointer;">I'm in — start my 21 days</button>
+    <div id="commitmsg" style="display:none;margin-top:16px;">
+      <div class="call sage" style="margin:0;text-align:left;"><span class="tag">Day 1 begins now 🎉</span><p>That's the real start. Mark today on a calendar and count to 21. On day 21, <strong>re-take the free PQ assessment</strong> at <a href="https://www.positiveintelligence.com/assessments/" target="_blank" rel="noopener">positiveintelligence.com/assessments</a> and compare it to the baseline you took in Chapter 1 — that's how you'll <em>see</em> what the reps did. I'll be here the whole way; tell me how each day goes.</p></div>
+    </div>
+  </div>
+
+  <h2><span class="num">6</span>Where to go deeper</h2>
+  <p>This course is your launchpad, not the whole gym. When you want more:</p>
+  <div class="card">
+    <p style="margin:0 0 10px;">📘 <strong>The book</strong> — <em>Positive Intelligence</em> by Shirzad Chamine, for the full depth behind everything here.</p>
+    <p style="margin:0 0 10px;">📱 <strong>The official program &amp; app</strong> — guided PQ Gym audio and a structured 6-week program at <a href="https://www.positiveintelligence.com/" target="_blank" rel="noopener">positiveintelligence.com</a>.</p>
+    <p style="margin:0;">🤝 <strong>A pod for accountability</strong> — practicing alongside even one other person makes the 21 days far stickier. The official program runs in small groups; or simply text a friend your daily rep count.</p>
+  </div>
+  <div class="call note"><span class="tag">Your pocket guides</span><p>Don't forget the reference cards built into this course: the <strong>Saboteurs quick-reference</strong>, the <strong>Sage-powers &amp; PQ-reps cheat sheet</strong>, and the <strong>glossary</strong>. Keep them open on your phone for the first week — they're designed to be glanced at mid-loop.</p></div>
+
+  <h2><span class="num">7</span>One last, gentle word</h2>
+  <p>If you came to this course carrying stress, harsh self-talk, or a low, heavy mood, here's what I most want you to take with you: <strong>this practice is small, repeatable, and kind by design.</strong> You are not trying to win every day. You're not trying to feel wonderful on command. You're just doing a few reps and catching a few Judges — and on the days that's all you manage, that's a complete day of practice.</p>
+  <p>Over 21 days, those tiny moves compound. The downward vortex loses a little grip; the upward one gets a few more handholds. You may notice it first as a slightly quieter inner critic, a little more room around a hard email, a morning that starts a touch lighter. That's the work doing its quiet thing.</p>
+
+  <blockquote>"Would you rather be pushed or pulled?"<cite>— Shirzad Chamine, <em>Positive Intelligence</em></cite></blockquote>
+
+  <p>You now know how to stop being pushed by your Saboteurs and let your Sage pull you instead. One catch, one breath, one wiser response — for 21 days, and then for life. And as always: let this sit <em>alongside</em> real support, never instead of it — be as kind to yourself through it as you'd be to a good friend.</p>
+
+  <div class="teacher">
+    <h3>You finished all six chapters 🎉</h3>
+    <p>That's genuinely worth pausing on — you didn't just read a method, you built one you can run for the rest of your life. I'm still right here. Ask me anything that's still fuzzy, have me <strong>revisit any lesson</strong> with you, or say <code>quiz me</code> and I'll test how solid the loop feels. When you're ready, say <code>start day 1</code> and I'll help you set up your tracker and check in with you tomorrow.</p>
+  </div>
+
+  <div class="nav"><span>You are here: 6 / 6 — Course complete 🎉</span><a href="0001-friend-or-enemy.html">← Revisit Chapter 1</a></div>
+
+  <ol class="cites" id="cites">
+    <li id="c1">1. The Self-Command loop (Saboteur Interceptor → Sage → Self-Command) and the PQ Brain vs. Survivor Brain — Chamine, <em>Positive Intelligence</em>, Ch. 7 (PQ Brain Fitness).</li>
+    <li id="c2">2. The PQ Vortex (vicious vs. virtuous cycles), the 75 tipping point, and "only 20% score above 75" — Ch. 8 (PQ Score and the PQ Vortex).</li>
+    <li id="c3">3. 100 PQ reps/day for 21 consecutive days, and Chamine's "substantial and often life-changing improvements" — Ch. 7.</li>
+    <li id="c4">4. ~21 days to form a new habit / lay down a new neural pathway — Maxwell Maltz, <em>Psycho-Cybernetics</em>, cited by Chamine.</li>
+  </ol>
+</div>
+
+<script>
+  // quiz
+  document.querySelectorAll('#q1 .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ok=b.dataset.ok==='1', fb=document.getElementById('fb1');
+      document.querySelectorAll('#q1 .opt').forEach(function(x){x.disabled=true;});
+      b.classList.add(ok?'right':'wrong');
+      document.querySelector('#q1 .opt[data-ok="1"]').classList.add('right');
+      fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML=ok
+        ? '✓ Exactly. The rep is the Shift — about three breaths of attention on body or senses. It quiets the Survivor Brain and strengthens the PQ Brain that runs the whole loop.'
+        : 'Not quite. A PQ rep is the Shift: ~10 seconds of attention on your body or one sense. The labeling is the Intercept beat; the rep is what physically rewires the brain.';
+    });
+  });
+  // reveal
+  var r=document.getElementById('r1');
+  r.querySelector('button').addEventListener('click',function(){r.classList.add('open');});
+  // plan builder
+  var total=document.getElementById('reptotal'), msg=document.getElementById('repmsg');
+  document.querySelectorAll('#plan li').forEach(function(li){
+    li.addEventListener('click',function(){
+      li.classList.toggle('done');
+      var sum=0;
+      document.querySelectorAll('#plan li.done').forEach(function(d){sum+=parseInt(d.dataset.reps,10);});
+      total.textContent=sum;
+      if(sum===0){msg.textContent='reps per day — tap a few anchors above to build toward 100.';}
+      else if(sum<100){msg.textContent='reps per day — a solid start. A couple more anchors gets you to 100.';}
+      else{msg.innerHTML='reps per day — <strong>that\'s a full PQ workout.</strong> This is your plan. Write it down.';}
+    });
+  });
+  // commitment
+  var commit=document.getElementById('commit'), cmsg=document.getElementById('commitmsg');
+  commit.addEventListener('click',function(){
+    commit.style.display='none';
+    cmsg.style.display='block';
+  });
+</script>
+</body>
+</html>

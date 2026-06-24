@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Sage, the Five Powers & the PQ Rep — Reference Card</title>
+<!-- ===================================================================
+PQ COURSE DESIGN SYSTEM  — embed this <style> block VERBATIM in every
+lesson and reference card so the whole course looks like one object.
+Palette: parchment bg, charcoal ink, sage green (Sage), clay red
+(Saboteur), amber (highlight). Serif display + clean sans body.
+==================================================================== -->
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+<!-- print-clean extras -->
+<style>
+  tr{break-inside:avoid}
+  .card,.call,blockquote,.loop,h2{break-inside:avoid}
+  .loop{display:flex;gap:10px;align-items:stretch;margin:20px 0;flex-wrap:wrap;}
+  .beat{flex:1;min-width:170px;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:18px 18px;box-shadow:var(--shadow);position:relative;}
+  .beat .step{font-family:var(--sans);font-size:.68rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;
+    display:inline-block;padding:3px 10px;border-radius:30px;margin-bottom:10px;}
+  .beat.b1 .step{background:var(--clay-bg);color:var(--clay);}
+  .beat.b2 .step{background:var(--amber-bg);color:var(--amber);}
+  .beat.b3 .step{background:var(--sage-bg);color:var(--sage-deep);}
+  .beat h4{font-family:var(--serif);font-size:1.15rem;margin:0 0 6px;}
+  .beat p{font-size:.9rem;margin:0;color:var(--ink-soft);}
+  .arrow{align-self:center;font-size:1.6rem;color:var(--sage);flex:none;}
+  @media(max-width:560px){.arrow{transform:rotate(90deg)}}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:18px 0;}
+  @media(max-width:560px){.grid2{grid-template-columns:1fr}}
+  .big{font-family:var(--serif);font-size:2rem;color:var(--sage-deep);line-height:1;}
+  ul.tight{margin:8px 0 0;padding-left:20px;} ul.tight li{margin:5px 0;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <p class="kicker">Positive Intelligence · Reference Card</p>
+    <h1>The Sage, the Five Powers &amp; the PQ Rep</h1>
+    <p>Your antidote, on one page.</p>
+    <div class="meta">
+      <span>🌿 5 Sage Powers</span>
+      <span>💪 100 reps/day</span>
+      <span>🗓️ 21-day plan</span>
+    </div>
+  </header>
+
+  <h2><span class="num">1</span>The Self-Command Loop</h2>
+  <p class="lead">Three beats, mapped to the brain. Each takes about ten seconds, and each reinforces the others.</p>
+
+  <div class="loop">
+    <div class="beat b1">
+      <span class="step">Intercept</span>
+      <h4>Catch &amp; label the Saboteur</h4>
+      <p>Self-observation. “There goes the Judge.” MPFC overrides the Survivor Brain.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="beat b2">
+      <span class="step">Shift</span>
+      <h4>One 10-second PQ rep</h4>
+      <p>Redirect attention to body or senses. Strengthens the PQ Brain, quiets the Survivor Brain.</p>
+    </div>
+    <div class="arrow">→</div>
+    <div class="beat b3">
+      <span class="step">Sage</span>
+      <h4>Gift / opportunity + a power</h4>
+      <p>Shift to the Sage perspective and apply one of the 5 powers (PQ Brain).</p>
+    </div>
+  </div>
+
+  <h2><span class="num">2</span>The Sage Perspective</h2>
+  <blockquote>
+    Every challenge is either already a gift and opportunity — or could be actively turned into one.
+    <cite>The word <em>every</em> removes the loophole. This is active, not passive.</cite>
+  </blockquote>
+
+  <div class="card">
+    <h3>Three-Gifts Technique</h3>
+    <p>When a situation looks bad, come up with <strong>at least 3 scenarios</strong> in which it could become a gift or opportunity — over any time frame. Or simply <strong>let it go</strong>, leaving no residue.</p>
+    <p style="margin:0;"><strong>Remember:</strong> <em>“Who knows what is good and what is bad?”</em> The Judge has tunnel vision.</p>
+  </div>
+
+  <h2><span class="num">3</span>The Five Sage Powers</h2>
+  <p>Each power is strengthened through a “power game.” Not every challenge needs all five — <em>“if the house is on fire, you will probably want to just Activate your intention to run.”</em></p>
+
+  <table>
+    <thead>
+      <tr><th>Power</th><th>What it is</th><th>Its power game</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Empathize</strong></td>
+        <td>Appreciation, compassion, forgiveness — for self and others. The antidote to the Judge.</td>
+        <td><strong>Visualize the Child:</strong> picture yourself or the other as a 5-year-old radiating Sage essence (holding a puppy, building a sandcastle).</td>
+      </tr>
+      <tr>
+        <td><strong>Explore</strong></td>
+        <td>Curiosity, openness, wonder. “What more can I discover?”</td>
+        <td><strong>Fascinated Anthropologist:</strong> observe what simply is, without judging or controlling. In conflict, drop your grievances for 3 minutes and get fascinated by why the other feels exactly as they do.</td>
+      </tr>
+      <tr>
+        <td><strong>Innovate</strong></td>
+        <td>Invent what isn’t yet. “What’s a whole new way to do this?” Aim for volume, not quality.</td>
+        <td><strong>“Yes… and…”:</strong> “Yes, what I love about that idea is… and…” — appreciate each idea before generating the next.</td>
+      </tr>
+      <tr>
+        <td><strong>Navigate</strong></td>
+        <td>Choose by your internal compass: deeply held values, meaning, and purpose.</td>
+        <td><strong>Flash Forward:</strong> imagine yourself at the end of your life looking back — what do you wish you’d chosen?</td>
+      </tr>
+      <tr>
+        <td><strong>Activate</strong></td>
+        <td>Pure, focused action with no Saboteur distraction — Jedi / martial-arts calm.</td>
+        <td><strong>Preempt the Saboteurs:</strong> anticipate how your top Saboteurs will try to sabotage the action, so you can intercept their thoughts.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2><span class="num">4</span>The PQ Rep</h2>
+
+  <div class="card">
+    <p><strong>A PQ rep</strong> = shift your attention to your body, or any of your 5 senses, for <strong>at least 10 seconds (about 3 breaths)</strong>. It engages the MPFC + right brain and builds new neural pathways that persist — like building muscle.</p>
+    <p style="margin:0;"><span class="big">100</span> &nbsp;<strong>reps a day</strong> — the “10,000 steps” of the mind.</p>
+  </div>
+
+  <div class="grid2">
+    <div class="call note">
+      <span class="tag">Anchor 1 · Bathroom</span>
+      <p>Treat every bathroom visit as <strong>one fully mindful minute</strong> of rest and present-sense attention.</p>
+    </div>
+    <div class="call saboteur">
+      <span class="tag">Anchor 2 · Saboteur catch</span>
+      <p>Each time you catch &amp; label a Saboteur, take <strong>one rep</strong> — it builds the PQ Brain <em>and</em> starves the Saboteur.</p>
+    </div>
+  </div>
+
+  <div class="call saboteur">
+    <span class="tag">Poetic justice</span>
+    <p>“Channel your Saboteur’s energy into its own demise!” Every catch is both a reminder to rep and a withdrawal from the Saboteur’s power.</p>
+  </div>
+
+  <div class="card">
+    <h3>Rep moments</h3>
+    <ul class="tight">
+      <li><strong>Teeth:</strong> the bristles, the smell, the foam.</li>
+      <li><strong>Shower:</strong> one sensation only — water drops, the sound, the lather; eyes closed.</li>
+      <li><strong>Eating:</strong> the taste, texture, and temperature of one bite.</li>
+      <li><strong>Exercise:</strong> zone <em>in</em> — put your attention on the ache.</li>
+      <li><strong>Music:</strong> follow one instrument.</li>
+      <li><strong>A loved one:</strong> feel their heartbeat; see the pupils, colors, and sparkle in their eyes. One fully-present minute beats a whole scattered day.</li>
+    </ul>
+  </div>
+
+  <h2><span class="num">5</span>The 21 × 100 Plan</h2>
+  <div class="call sage">
+    <span class="tag">The challenge</span>
+    <p><strong>100 PQ reps a day, for 21 consecutive days.</strong> Maxwell Maltz observed it takes 21 days to lay down a new neural pathway and form a habit. Forget a day? Start fresh — and don’t let counting become a chore.</p>
+  </div>
+
+  <h2><span class="num">6</span>Key Quotes</h2>
+  <div class="card">
+    <blockquote style="margin-top:0;">Who knows what is good and what is bad?</blockquote>
+    <blockquote>Your distress is not caused by what happened; it’s caused by your Judge’s reaction to it.</blockquote>
+    <blockquote>Happiness is an inside game, literally and neurochemically.</blockquote>
+    <blockquote style="margin-bottom:0;">Would you rather be pushed or pulled?</blockquote>
+  </div>
+
+  <ul class="cites">
+    <li>Source: Shirzad Chamine, <em>Positive Intelligence</em>, Chapters 5–8 &amp; Appendix.</li>
+  </ul>
+
+</div>
+</body>
+</html>

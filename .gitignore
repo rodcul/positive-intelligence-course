@@ -1,0 +1,13 @@
+# Do NOT publish the full copyrighted book
+*.epub
+
+# Teaching workspace internals (keep private)
+MISSION.md
+NOTES.md
+RESOURCES.md
+learning-records/
+
+# OS / tooling cruft
+.DS_Store
+.playwright-mcp/
+*.png

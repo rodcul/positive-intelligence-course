@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ · Lesson 1 — Friend or Enemy?</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);} .fb.no{background:var(--clay-bg);color:var(--clay);}
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;font:inherit;font-weight:700;cursor:pointer;}
+  .timer button:hover{filter:brightness(.94);}
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Positive Intelligence · Chapter 1 of 6</p>
+    <h1>Friend or Enemy?</h1>
+    <p>The one idea the whole method rests on — and how to catch your own mind in the act today.</p>
+    <div class="meta"><span>⏱ ~10 min</span><span>🎯 Get your PQ baseline</span><span>✋ Practice-first</span></div>
+  </div>
+  <div class="dots"><i class="cur"></i><i></i><i></i><i></i><i></i><i></i></div>
+
+  <p class="lead">Welcome. Over six short chapters you'll build one practical skill: noticing when your mind has turned against you, and shifting back to a calmer, clearer place — in seconds. We start with the single idea everything else hangs on.</p>
+
+  <h2><span class="num">1</span>The mind that wakes you at 3 a.m.</h2>
+  <p>Shirzad Chamine opens his book with a line worth sitting with:</p>
+  <blockquote>"Your mind is your best friend. But it is also your worst enemy."<cite>— Shirzad Chamine, <em>Positive Intelligence</em></cite></blockquote>
+  <p>Think of the mind as a <strong>friend</strong> when it says <em>"big meeting tomorrow — let's prepare well."</em> Useful. Kind. On your side. Now think of the same mind at <strong>3 a.m.</strong>, jolting you awake, racing for the hundredth time through every way the meeting could go wrong — <em>generating pure anxiety with no plan, no insight, no benefit.</em><sup><a href="#c1">1</a></sup></p>
+  <div class="call note"><span class="tag">The tell</span><p>"No friend would do that." The 3 a.m. spiral isn't helping you prepare — it's just making you suffer. That voice <em>feels</em> like you, but it is working <strong>against</strong> you.</p></div>
+
+  <h2><span class="num">2</span>Two characters: the Saboteur and the Sage</h2>
+  <p>Positive Intelligence gives these two modes of mind names you'll use for the rest of the course:</p>
+  <div class="call saboteur"><span class="tag">The Saboteur</span><p>The part that generates your stress, anxiety, anger, self-criticism, guilt and shame. It always has a "good reason," but it works against your best interest. <strong>All of your distress is manufactured here.</strong></p></div>
+  <div class="call sage"><span class="tag">The Sage</span><p>The deeper, wiser part that can stay calm, curious and resourceful — even under pressure. <strong>All of your genuine peace, clarity and creative energy come from here.</strong></p></div>
+  <p>Here's the practical gift in that split: because <em>distress comes from the Saboteur and calm comes from the Sage</em>, <strong>your own feelings are a live readout of which one is driving.</strong> You don't need to analyze your thoughts. You just notice: <em>am I feeling tightened-up and reactive, or open and clear?</em> That's the detector you'll use all week.</p>
+
+  <div class="quiz" id="q1">
+    <p class="q">Quick check — which of these is the <strong>Saboteur</strong> talking, not the Sage?</p>
+    <button class="opt" data-ok="0">"Let me block out 30 minutes tomorrow to prep for this."</button>
+    <button class="opt" data-ok="0">"I'm nervous, and that's okay — what's one thing I can actually do?"</button>
+    <button class="opt" data-ok="1">"I always screw these up. Everyone's going to see I'm a fraud."</button>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <h2><span class="num">3</span>You can put a number on it: your PQ</h2>
+  <figure style="margin:24px 0;text-align:center;">
+    <svg viewBox="0 0 720 210" style="width:100%;max-width:680px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" role="img" aria-label="A 0 to 100 scale of your PQ score with a tipping point at 75. Below 75 you are dragged down; above 75 you are lifted up. About 80 percent of people score below 75.">
+      <defs>
+        <linearGradient id="pqg" x1="0" y1="0" x2="1" y2="0">
+          <stop offset="0" stop-color="#b14b39"/><stop offset="0.55" stop-color="#c2872a"/><stop offset="0.78" stop-color="#7faa6f"/><stop offset="1" stop-color="#2c5d51"/>
+        </linearGradient>
+      </defs>
+      <text x="360" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#2a2521">Your PQ — % of time your mind is on your side</text>
+      <rect x="60" y="92" width="600" height="36" rx="18" fill="url(#pqg)"/>
+      <g font-size="12" fill="#5b524a" text-anchor="middle">
+        <text x="60" y="152">0</text><text x="210" y="152">25</text><text x="360" y="152">50</text><text x="510" y="152">75</text><text x="660" y="152">100</text>
+      </g>
+      <line x1="510" y1="70" x2="510" y2="140" stroke="#2a2521" stroke-width="2.5"/>
+      <circle cx="510" cy="110" r="9" fill="#fffdf9" stroke="#2a2521" stroke-width="2.5"/>
+      <text x="510" y="62" text-anchor="middle" font-size="13" font-weight="700" fill="#2a2521">75 · the tipping point</text>
+      <text x="270" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#b14b39">◀ dragged down</text>
+      <text x="590" y="84" text-anchor="middle" font-size="13" font-weight="700" fill="#2c5d51">lifted up ▶</text>
+      <path d="M60 168 L60 178 L498 178 L498 168" fill="none" stroke="#b14b39" stroke-width="1.5"/>
+      <text x="279" y="198" text-anchor="middle" font-size="12.5" fill="#b14b39" font-weight="600">~80% of people score here</text>
+    </svg>
+    <figcaption style="font-size:.82rem;color:#5b524a;margin-top:8px;font-style:italic;">PQ runs 0–100. The leap that matters isn't to 100 — it's across the line at 75.</figcaption>
+  </figure>
+  <p>Your <strong>PQ (Positive Intelligence quotient)</strong> is simply <em>the percentage of time your mind acts as your friend rather than your enemy.</em><sup><a href="#c2">2</a></sup> A PQ of 80 means your mind is serving you about 80% of the time and sabotaging you about 20%. (Neutral time doesn't count.)</p>
+  <p>The research has a sharp finding: there's a <strong>tipping point at PQ 75.</strong><sup><a href="#c3">3</a></sup> Above it, you're generally <em>lifted up</em> by your own mind. Below it, you're constantly <em>dragged down.</em> And the headline of the whole book:</p>
+  <div class="card" style="text-align:center;">
+    <div style="font-family:var(--serif);font-size:2.4rem;color:var(--clay);font-weight:600;">80%</div>
+    <p style="margin:6px 0 0;">of individuals and teams score <strong>below 75</strong> — which is why so few people reach their true potential. The good news: PQ is trainable, and that's the entire point of this course.</p>
+  </div>
+  <div class="reveal" id="r1">
+    <button>Why 75 and not 50? →</button>
+    <div class="body"><div class="call note"><span class="tag">The negativity tax</span><p>Your brain evolved to survive, so it clings to and amplifies the negative. Research (Barbara Fredrickson) shows you need roughly <strong>three positive moments to outweigh one negative</strong> — a 3-to-1 ratio.<sup><a href="#c3">3</a></sup> Convert that to a percentage and you get ~75. You're not aiming for "50/50 balanced" — you're climbing against a built-in headwind.</p></div></div>
+  </div>
+
+  <h2><span class="num">4</span>Do it now — a 3-minute thought audit</h2>
+  <p>Theory off. Let's catch your own mind in the act. This is the core move of the whole method — <em>observe and label</em> — in its simplest form.</p>
+  <div class="donow">
+    <h3>The Thought Audit</h3>
+    <p>Bring to mind a <strong>recent moment of stress</strong> — a hard email, a worry that looped, a moment you felt small. Replay the thoughts that ran through your head. For each one, silently tag it as one of:</p>
+    <p><strong>🟢 Useful</strong> — it led to a real action or insight &nbsp;·&nbsp; <strong>⚪ Neutral</strong> — just noise &nbsp;·&nbsp; <strong>🔴 Harmful</strong> — pure distress, on repeat, no payoff</p>
+    <p>Most people are startled by how <em>few</em> thoughts are genuinely useful, and how the harmful ones repeat the same attack again and again. That repetition is your Saboteur. <strong>Naming it "harmful" is the first time you've stood outside it instead of inside it.</strong></p>
+  </div>
+  <div class="call sage"><span class="tag">Why this works</span><p>The instant you label a thought as the Saboteur's, you've shifted from <em>"I'm a fraud"</em> to <em>"my mind is running the fraud attack again."</em> That tiny gap — observer instead of victim — is where all your power lives. We'll sharpen it in every chapter.</p></div>
+
+  <h2><span class="num">5</span>Get your baseline number</h2>
+  <p>You can't feel progress without a starting point. Shirzad offers a free 2-minute assessment that estimates your PQ score.</p>
+  <div class="donow">
+    <h3>Take the free PQ assessment (optional but recommended)</h3>
+    <p>Go to <a href="https://www.positiveintelligence.com/assessments/" target="_blank" rel="noopener">positiveintelligence.com/assessments</a>, take the short test, and <strong>write your number down</strong> (in a note, or just tell me). Don't judge it — it's a baseline, not a verdict. We'll re-measure after the 21-day practice in Chapter 6.</p>
+    <p style="margin-bottom:0;color:var(--ink-soft);font-size:.92rem;">Short on time? Skip it now and come back — the course works either way.</p>
+  </div>
+  <div class="call note"><span class="tag">A gentle word</span><p>If low mood or heaviness is part of why you're here: this practice can genuinely lift your day-to-day state — but it sits <em>alongside</em> real support, not instead of it. Be as kind to yourself through this as you'd be to a friend. That kindness <em>is</em> the Sage, and you'll meet it properly in Chapter 5.</p></div>
+
+  <h2><span class="num">6</span>A 10-second taste of the antidote</h2>
+  <p>You'll learn the core training tool — the <strong>PQ rep</strong> — in Chapter 4. Here's a one-breath preview so you feel what "shifting out of the Saboteur" is actually like. Press start and, for ten seconds, do just one thing: <em>rub two fingertips together slowly and notice every ridge and bit of warmth.</em></p>
+  <div class="timer">
+    <div class="ring" id="ring">10</div>
+    <button id="go">Begin 10 seconds</button>
+    <p style="margin:14px 0 0;font-size:.9rem;color:var(--ink-soft);" id="tmsg">Attention fully on your fingertips. Nowhere else.</p>
+  </div>
+
+  <div class="teacher">
+    <h3>I'm your teacher — ask me anything</h3>
+    <p>Confused about Saboteur vs. Sage? Want to talk through what your Thought Audit surfaced, or what your assessment number means? Just type your question back to me in the chat. When you're ready for the next chapter, say <code>next</code> and I'll open <strong>Chapter 2 — Meet Your Judge.</strong></p>
+  </div>
+
+  <div class="nav"><span>You are here: 1 / 6</span><span>Next → Meet Your Judge</span></div>
+
+  <ol class="cites" id="cites">
+    <li id="c1">1. The 3 a.m. friend/enemy contrast — Chamine, <em>Positive Intelligence</em>, Ch. 1.</li>
+    <li id="c2">2. PQ defined as the % of time the mind serves vs. sabotages you — Ch. 1.</li>
+    <li id="c3">3. The PQ 75 tipping point, the ~80% below it, and the 3:1 positivity ratio — Ch. 1 / Ch. 8, drawing on Barbara Fredrickson's <em>Positivity</em> and Marcial Losada's research.</li>
+  </ol>
+</div>
+
+<script>
+  // quiz
+  document.querySelectorAll('#q1 .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ok=b.dataset.ok==='1', fb=document.getElementById('fb1');
+      document.querySelectorAll('#q1 .opt').forEach(function(x){x.disabled=true;});
+      b.classList.add(ok?'right':'wrong');
+      document.querySelector('#q1 .opt[data-ok="1"]').classList.add('right');
+      fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML=ok
+        ? '✓ Exactly. "I always screw these up… a fraud" is the Saboteur — a sweeping, shaming attack with no useful action in it. Notice it generates distress and nothing else.'
+        : 'Not quite. The Saboteur line is "I always screw these up — everyone\'s going to see I\'m a fraud." It only manufactures shame. The other two are the Sage: calm, kind, action-oriented.';
+    });
+  });
+  // reveal
+  var r=document.getElementById('r1');
+  r.querySelector('button').addEventListener('click',function(){r.classList.add('open');});
+  // timer
+  var go=document.getElementById('go'),ring=document.getElementById('ring'),tmsg=document.getElementById('tmsg'),t;
+  go.addEventListener('click',function(){
+    var n=10;go.disabled=true;ring.textContent=n;tmsg.textContent='Attention fully on your fingertips. Nowhere else.';
+    t=setInterval(function(){
+      n--;ring.textContent=n;
+      if(n<=0){clearInterval(t);ring.textContent='✓';tmsg.innerHTML='<strong>That</strong> — that small island of quiet — is the Sage. You just did your first PQ rep.';go.disabled=false;go.textContent='Again';}
+    },1000);
+  });
+</script>
+</body>
+</html>

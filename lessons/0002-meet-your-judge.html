@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ · Lesson 2 — Meet Your Judge</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Positive Intelligence · Chapter 2 of 6</p>
+    <h1>Meet Your Judge</h1>
+    <p>One Saboteur lives in every single mind — yours, mine, everyone's. Today you learn its name, catch it in the act, and take back a little of the ground it's been holding.</p>
+    <div class="meta"><span>⏱ ~10 min</span><span>🎯 Name your Judge's attacks</span><span>✋ Practice-first</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i class="cur"></i><i></i><i></i><i></i><i></i></div>
+
+  <p class="lead">Last chapter you met the Saboteur and the Sage in general. Now we go after the ringleader — the one Saboteur that runs the whole crew. It's the part of your mind responsible for most of your harsh self-talk. If quieting that voice is why you're here, this is the highest-leverage thing you'll learn in the entire course.</p>
+
+  <h2><span class="num">1</span>The master Saboteur everyone shares</h2>
+  <p>Of all the Saboteurs, one is universal. Shirzad Chamine calls it <strong>the Judge</strong>, and he's blunt about its job:</p>
+  <div class="call saboteur"><span class="tag">The Judge</span><p>The Judge is the part of your mind that <strong>finds fault</strong> — with yourself, with other people, and with your circumstances. It is the single biggest generator of your <em>anxiety, stress, anger, disappointment, shame, and guilt.</em><sup><a href="#c1">1</a></sup></p></div>
+  <p>Here's the slippery part. The Judge almost never <em>sounds</em> like an enemy. It masquerades as the <strong>tough-love voice of reason</strong> — the responsible adult in the room, just keeping you honest. And it tells you one persuasive lie above all others:</p>
+  <blockquote>"Without me, you'd be lazy and unambitious. You'd never get anything done."<cite>— the Judge's central lie, paraphrased from <em>Positive Intelligence</em>, Ch. 4</cite></blockquote>
+  <p>It's a bluff. The Judge did push you — but your <em>best</em> work, your steadiest performance, your real ambition, none of that actually requires a voice berating you. We'll prove that to you over the next few chapters. For now, just notice the disguise: <strong>the harshest voice in your head has talked you into believing it's on your side.</strong></p>
+
+  <h2><span class="num">2</span>Three fronts: where the Judge attacks</h2>
+  <figure style="margin:24px 0;text-align:center;">
+    <svg viewBox="0 0 720 300" style="width:100%;max-width:680px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" role="img" aria-label="The Judge attacks on three fronts: judging yourself, judging others, and judging your circumstances.">
+      <defs><marker id="ar2" markerWidth="9" markerHeight="9" refX="7" refY="4.5" orient="auto"><path d="M0 0 L9 4.5 L0 9 z" fill="#b14b39"/></marker></defs>
+      <circle cx="360" cy="74" r="50" fill="#b14b39"/>
+      <text x="360" y="69" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">THE</text>
+      <text x="360" y="87" text-anchor="middle" font-size="15" font-weight="700" fill="#fff">JUDGE</text>
+      <line x1="318" y1="106" x2="170" y2="180" stroke="#b14b39" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="360" y1="124" x2="360" y2="180" stroke="#b14b39" stroke-width="2" marker-end="url(#ar2)"/>
+      <line x1="402" y1="106" x2="550" y2="180" stroke="#b14b39" stroke-width="2" marker-end="url(#ar2)"/>
+      <g>
+        <rect x="40" y="190" width="200" height="92" rx="14" fill="#f6e7e2" stroke="#b14b39" stroke-width="1.5"/>
+        <text x="140" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#b14b39">SELF</text>
+        <text x="140" y="240" text-anchor="middle" font-size="12.5" fill="#5b524a">the lie of</text>
+        <text x="140" y="258" text-anchor="middle" font-size="12.5" fill="#5b524a">conditional love</text>
+        <text x="140" y="274" text-anchor="middle" font-size="11.5" fill="#8a7d70" font-style="italic">"you're not enough"</text>
+      </g>
+      <g>
+        <rect x="260" y="190" width="200" height="92" rx="14" fill="#f6e7e2" stroke="#b14b39" stroke-width="1.5"/>
+        <text x="360" y="216" text-anchor="middle" font-size="14" font-weight="700" fill="#b14b39">OTHERS</text>
+        <text x="360" y="240" text-anchor="middle" font-size="12.5" fill="#5b524a">the root of</text>
+        <text x="360" y="258" text-anchor="middle" font-size="12.5" fill="#5b524a">all conflict</text>
+        <text x="360" y="274" text-anchor="middle" font-size="11.5" fill="#8a7d70" font-style="italic">"they're wrong"</text>
+      </g>
+      <g>
+        <rect x="480" y="190" width="200" height="92" rx="14" fill="#f6e7e2" stroke="#b14b39" stroke-width="1.5"/>
+        <text x="580" y="216" text-anchor="middle" font-size="13.5" font-weight="700" fill="#b14b39">CIRCUMSTANCES</text>
+        <text x="580" y="240" text-anchor="middle" font-size="12.5" fill="#5b524a">the moving-target</text>
+        <text x="580" y="258" text-anchor="middle" font-size="12.5" fill="#5b524a">mirage</text>
+        <text x="580" y="274" text-anchor="middle" font-size="11.5" fill="#8a7d70" font-style="italic">"happy when…"</text>
+      </g>
+    </svg>
+    <figcaption style="font-size:.82rem;color:#5b524a;margin-top:8px;font-style:italic;">One Saboteur, three targets. Notice which front stings most for you.</figcaption>
+  </figure>
+  <p>The Judge doesn't fight on one battlefield. It works three at once. Almost everyone has a favourite — the front where it hits hardest. Read all three and notice which one stings.</p>
+
+  <h3>(a) Judging yourself</h3>
+  <p>This is the Judge's home turf, and for many of us its cruellest. It runs on what Chamine calls the <strong>lie of conditional love</strong>: the belief that you are only acceptable <em>if</em> — if you perform, if you're impressive, if you never fail. So it withholds approval from you the way it imagines the world will.</p>
+  <p>Chamine tells a small story that dismantles it. He asked his young son Kian why he loved him so much. He expected to hear about something he'd <em>done</em> as a father. Instead Kian said:</p>
+  <blockquote>"Daddy, it's because I am me."<cite>— Kian, in <em>Positive Intelligence</em>, Ch. 4</cite></blockquote>
+  <p>Love that asks for no résumé. The child knew, instinctively, what the Judge has made you forget: worth doesn't have to be earned line by line. <strong>That</strong> is the antidote to self-judgment.</p>
+
+  <h3>(b) Judging others</h3>
+  <p>Turned outward, the Judge becomes the <strong>root of all conflict</strong>. And it runs a sneaky, self-confirming trap. When your Judge attacks someone — coldly, with contempt — it triggers <em>their</em> Saboteurs. They get defensive, snippy, withdrawn. And then your Judge points and says: <em>"See? I was right about them."</em><sup><a href="#c2">2</a></sup></p>
+  <div class="call saboteur"><span class="tag">The self-fulfilling cycle</span><p>Your Judge provokes the very behaviour it then uses as "proof." You helped create the reaction, then judged the person for it. The cycle feels like clear-eyed truth. It's actually a loop you're powering.</p></div>
+
+  <h3>(c) Judging your circumstances</h3>
+  <p>The third front is the quietest, and it may be the one eating your mood right now. Here the Judge whispers a single sentence in a hundred costumes:</p>
+  <blockquote>"You will be happy when…"<cite>— the Judge of circumstances, <em>Positive Intelligence</em>, Ch. 4</cite></blockquote>
+  <p>…when the project ships, when you're promoted, when the weekend comes, when life finally calms down. But the moment you arrive, the Judge simply moves the goalposts. The "when" never becomes "now." It's a <strong>mirage that keeps walking backward</strong> — and chasing it is exhausting in a way that quietly flattens you.</p>
+
+  <h2><span class="num">3</span>The most useful distinction you'll learn: Judge vs. Discern</h2>
+  <p>If you take one tool from this chapter, take this one. There is a clean line between <em>noticing reality</em> and <em>judging it</em> — and learning to feel the difference gives you a real off-switch.</p>
+  <table>
+    <tr><th>Discernment</th><th>Judging</th></tr>
+    <tr>
+      <td>Neutral facts. Clear-eyed observation. <em>"He's been late five times this month."</em></td>
+      <td>The same facts <strong>plus negative emotion</strong>. <em>"He's been late five times — he's so disrespectful, I can't stand him."</em></td>
+    </tr>
+    <tr>
+      <td>Lets you act wisely and calmly.</td>
+      <td>Generates suffering on top of the fact, and clouds your response.</td>
+    </tr>
+  </table>
+  <p>Discernment can be sharp, honest, even critical of a situation — and stay calm. The moment a hot charge of negative emotion rides in on top, you've crossed into judging. Chamine gives you a beautifully simple test:</p>
+  <blockquote>"If you are feeling upset, disappointed, anxious, or resentful, you are judging."<cite>— Shirzad Chamine, <em>Positive Intelligence</em>, Ch. 4</cite></blockquote>
+  <p>And then the line that changes how you read every bad day:</p>
+  <blockquote>"Your distress is not caused by what happened; it's caused by your Judge's reaction to it."<cite>— Shirzad Chamine, <em>Positive Intelligence</em>, Ch. 4</cite></blockquote>
+  <p>That's not a denial that hard things happen. It's a relocation of the lever. The event is the event. The <em>suffering</em> is largely manufactured by the Judge's reaction — and the Judge's reaction is the part you can learn to catch.</p>
+
+  <div class="quiz" id="q1">
+    <p class="q">Spot the Judge — which of these is <strong>judging</strong>, not discerning?</p>
+    <button class="opt" data-ok="0">"My report has three typos on page two."</button>
+    <button class="opt" data-ok="0">"The meeting ran twenty minutes over schedule."</button>
+    <button class="opt" data-ok="1">"I made three typos — I'm so sloppy, I always mess things up and people must think I'm careless."</button>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <h2><span class="num">4</span>Do it now — catch your Judge on all three fronts</h2>
+  <p>Theory off. Let's catch your Judge red-handed. Grab a note or just think it through — but be specific. Vague catches don't land; named ones do.</p>
+  <div class="donow">
+    <h3>The Three-Front Catch</h3>
+    <p>Write down one recent example of each:</p>
+    <p><strong>1. A self-attack.</strong> Something the Judge said about <em>you</em> this week. ("I'm behind." "I should be further along by now." "What's wrong with me?")</p>
+    <p><strong>2. A judgment of another person.</strong> Someone you've quietly written off, or felt that hot charge toward.</p>
+    <p><strong>3. An "I'll be happy when…"</strong> Finish the sentence honestly. Where have you parked your okay-ness in the future?</p>
+    <p style="margin-bottom:0;">Now look at which one came fastest and hit hardest. <strong>That's your Judge's favourite front.</strong> Knowing it is half the battle — you can't intercept an attack you never see coming.</p>
+  </div>
+  <div class="donow">
+    <h3>Now: discern, don't judge</h3>
+    <p>Take just your <strong>self-attack</strong> from above and rewrite it as <em>neutral discernment</em> — the bare fact, with all the heat drained out.</p>
+    <p style="margin:0 0 8px;color:var(--ink-soft);font-size:.92rem;">Judging → discerning:</p>
+    <p style="margin:0 0 6px;"><span style="color:var(--clay);">✗ "I'm so behind, I'm hopeless at this."</span></p>
+    <p style="margin-bottom:0;"><span style="color:var(--sage-deep);">✓ "I planned to finish three tasks today and finished one."</span> &nbsp;Same fact. No verdict. Notice your body soften even a little — that softening is you stepping out of the Judge.</p>
+  </div>
+  <div class="call sage"><span class="tag">Why this works</span><p>You didn't argue with the Judge or fight it (fighting it <em>is</em> the Judge). You simply named the fact and dropped the charge. That small move — fact without verdict — is "discern, don't judge," and it's something you can do a dozen times a day.</p></div>
+
+  <h2><span class="num">5</span>Do it now — give your Judge a name</h2>
+  <p>Here's a strange and powerful truth: the Judge does its worst damage by convincing you that <em>it is you</em>. The instant you can point at it as a separate character — something passing through, not the core of who you are — it starts to lose its grip.</p>
+  <p><strong>Naming creates that distance.</strong> Readers of the book have called their Judge all sorts of things — <em>the Executioner, Darth Vader, the Critic.</em><sup><a href="#c3">3</a></sup> A name turns "I'm a failure" into "oh, the Critic is back, doing its thing again." One is a self-sentence. The other is just weather.</p>
+  <div class="donow">
+    <h3>Name yours</h3>
+    <p>Give your Judge a nickname — playful, fierce, or absurd, whatever fits the voice you hear. The Nag. The Headmaster. Gollum. Your unimpressed aunt. <strong>Say it out loud once:</strong> "Hello, [name]. I see you."</p>
+    <p style="margin-bottom:0;">From now on, when the harsh voice starts up, you have a move: <em>"There's [name] again."</em> That's not avoidance — it's the first act of freedom.</p>
+  </div>
+  <div class="reveal" id="r1">
+    <button>Why does naming dissolve it? →</button>
+    <div class="body"><div class="call note"><span class="tag">The snowman</span><p>Eckhart Tolle describes what happens when you simply <em>watch</em> the critical mind instead of believing it. The ego, he writes, "melts like a snowman under the light of conscious awareness."<sup><a href="#c4">4</a></sup> You don't have to wrestle the Judge to the ground. Awareness alone — calmly seeing it as an <em>it</em> — is the warmth that melts it. Naming is how you switch that light on.</p></div></div>
+  </div>
+
+  <h2><span class="num">6</span>A gentle word, if your mood has been low</h2>
+  <p>If heaviness or low mood is part of why you came to this course, this chapter matters more than any other. The Judge's self-attacks — the relentless <em>"you're not enough, you're behind, what's wrong with you"</em> — are a major engine of that heaviness. You're not weak or broken for hearing them; you have a loud Judge, and it's been running unopposed for a long time. Catching it and labelling it — <em>"there's the Critic again"</em> — won't silence it overnight, but it's the first real lever you've had. Be as kind to yourself in this practice as you'd be to a good friend doing it badly. That kindness isn't a soft extra. It's the exact opposite of the Judge, and you'll meet it as a real skill soon.</p>
+
+  <div class="teacher">
+    <h3>I'm your teacher — ask me anything</h3>
+    <p>Which front does your Judge hit hardest? What did you name it? Stuck turning a self-attack into plain discernment? Type it back to me and we'll work it through together. When you're ready, say <code>next</code> and I'll open <strong>Chapter 3 — Your Accomplice Saboteurs.</strong></p>
+  </div>
+
+  <div class="nav"><span>You are here: 2 / 6</span><span>Next → Your Accomplice Saboteurs</span></div>
+
+  <ol class="cites" id="cites">
+    <li id="c1">1. The Judge as the master Saboteur — finding fault with self, others, and circumstances, and generating most anxiety, stress, anger, disappointment, shame and guilt — Chamine, <em>Positive Intelligence</em>, Ch. 4, "Judge, the Master Saboteur."</li>
+    <li id="c2">2. Judging others as the root of conflict, and the self-fulfilling cycle in which your Judge triggers the other person's Saboteurs — Ch. 4.</li>
+    <li id="c3">3. Judging vs. discerning, the "if you are feeling upset… you are judging" test, the "your distress is caused by your Judge's reaction" line, and naming the Judge (e.g. "the Executioner," "Darth Vader," "the Critic") — Ch. 4.</li>
+    <li id="c4">4. "Melts like a snowman under the light of conscious awareness" — Eckhart Tolle, quoted in <em>Positive Intelligence</em> on observing and labelling the Saboteur.</li>
+  </ol>
+</div>
+
+<script>
+  // quiz
+  document.querySelectorAll('#q1 .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ok=b.dataset.ok==='1', fb=document.getElementById('fb1');
+      document.querySelectorAll('#q1 .opt').forEach(function(x){x.disabled=true;});
+      b.classList.add(ok?'right':'wrong');
+      document.querySelector('#q1 .opt[data-ok="1"]').classList.add('right');
+      fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML=ok
+        ? '✓ Exactly. The first two are pure discernment — neutral facts, no heat. The third takes a fact ("three typos") and piles on a shaming verdict: "sloppy… always mess things up… careless." That added charge is the Judge. Strip it and you\'re left with the fact, which you can simply fix.'
+        : 'Not quite. The first two are just neutral facts — discernment. The Judge is the one that adds the emotional verdict: "I\'m so sloppy, I always mess things up, people must think I\'m careless." Remember Chamine\'s test — if it carries upset or shame, it\'s judging.';
+    });
+  });
+  // reveal
+  var r=document.getElementById('r1');
+  r.querySelector('button').addEventListener('click',function(){r.classList.add('open');});
+</script>
+</body>
+</html>

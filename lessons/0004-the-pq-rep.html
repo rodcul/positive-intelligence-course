@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ · Lesson 4 — The PQ Rep</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Positive Intelligence · Chapter 4 of 6</p>
+    <h1>The PQ Rep</h1>
+    <p>The 10-second move that is the heart of the whole practice.</p>
+    <div class="meta"><span>⏱ ~10 min</span><span>🎯 Do 5 reps now</span><span>✋ Core skill</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i><i></i></div>
+
+  <p class="lead">So far you've learned to <em>spot</em> the Saboteur and name it. This chapter gives you the one tiny action that actually quiets it — and, repeated, rewires your brain toward calm. It's called a PQ rep. It takes ten seconds. By the end of this page you'll have done several, and you'll have a menu of moments to do more tomorrow.</p>
+
+  <h2><span class="num">1</span>What a PQ rep is</h2>
+  <p>A PQ rep is almost embarrassingly simple: <strong>shift as much of your attention as you can to your body — or any one of your five senses — and hold it there for at least ten seconds.</strong><sup><a href="#c1">1</a></sup> Ten seconds is about <em>three slow breaths.</em> That's it. That's a rep.</p>
+  <p>The word "rep" is borrowed from the gym on purpose. One bicep curl doesn't change your arm. But the curl, repeated day after day, builds muscle that stays. A PQ rep works the same way — and it isn't a metaphor. Each rep activates the regions of your <strong>PQ Brain</strong> (the middle prefrontal cortex and the right hemisphere), and doing it repeatedly lays down <em>new neural pathways that persist, like trained muscle.</em><sup><a href="#c2">2</a></sup></p>
+  <div class="call sage"><span class="tag">The simplest possible rep</span><p>Rub two fingertips together, slowly, and put <em>all</em> of your attention on the ridges, the warmth, the faint friction. That's a complete rep. No app, no cushion, no special place — just attention, parked in a sensation, for three breaths.</p></div>
+
+  <h2><span class="num">2</span>Why such a small thing works</h2>
+  <figure style="margin:24px 0;text-align:center;">
+    <svg viewBox="0 0 720 250" style="width:100%;max-width:680px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" role="img" aria-label="A PQ rep moves the Survivor Brain from the captain's seat to the copilot's seat, putting the PQ Brain (your Sage) in command.">
+      <defs><marker id="ar4" markerWidth="10" markerHeight="10" refX="7.5" refY="5" orient="auto"><path d="M0 0 L10 5 L0 10 z" fill="#c2872a"/></marker></defs>
+      <text x="360" y="26" text-anchor="middle" font-size="15" font-weight="700" fill="#2a2521">Each rep changes who flies the plane</text>
+      <text x="360" y="52" text-anchor="middle" font-size="11.5" fill="#c2872a" font-weight="600">every PQ rep nudges the swap</text>
+      <path d="M250 80 C330 64 390 64 470 80" fill="none" stroke="#c2872a" stroke-width="2.2" marker-end="url(#ar4)"/>
+      <g>
+        <rect x="64" y="92" width="262" height="128" rx="16" fill="#e7f0ec" stroke="#3f7d6e" stroke-width="2"/>
+        <text x="195" y="118" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1" fill="#2c5d51">✦ CAPTAIN'S SEAT</text>
+        <text x="195" y="156" text-anchor="middle" font-size="19" font-weight="700" fill="#2c5d51">PQ Brain</text>
+        <text x="195" y="182" text-anchor="middle" font-size="12.5" fill="#5b524a">your Sage — calm, clear,</text>
+        <text x="195" y="200" text-anchor="middle" font-size="12.5" fill="#5b524a">resourceful · now in command</text>
+      </g>
+      <g>
+        <rect x="394" y="92" width="262" height="128" rx="16" fill="#f6e7e2" stroke="#b14b39" stroke-width="2"/>
+        <text x="525" y="118" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1" fill="#b14b39">COPILOT'S SEAT</text>
+        <text x="525" y="156" text-anchor="middle" font-size="19" font-weight="700" fill="#b14b39">Survivor Brain</text>
+        <text x="525" y="182" text-anchor="middle" font-size="12.5" fill="#5b524a">fight-or-flight, the Saboteurs ·</text>
+        <text x="525" y="200" text-anchor="middle" font-size="12.5" fill="#5b524a">still aboard, no longer flying</text>
+      </g>
+    </svg>
+    <figcaption style="font-size:.82rem;color:#5b524a;margin-top:8px;font-style:italic;">You don't fire the Survivor Brain — you demote it from captain to copilot.</figcaption>
+  </figure>
+  <p>Here's the mechanism, and it's the reason ten seconds is enough to matter:</p>
+  <blockquote>You cannot be hijacked by a thought-Saboteur and be fully inside a physical sensation at the same time.<cite>— the core principle of the PQ rep</cite></blockquote>
+  <p>The Saboteur lives in thought — the looping worry, the harsh verdict, the replay. The moment you give your full attention to the feeling of your feet on the floor, there's simply <strong>no attention left over</strong> for the loop. The Saboteur doesn't get argued with; it gets <em>starved.</em></p>
+  <p>And each time you do this, two things happen at once. You weaken the <strong>Survivor Brain</strong> that fuels the Saboteur, and you strengthen the <strong>PQ Brain</strong> that fuels your calm, clear Sage. Rep by rep, you're doing the one thing the whole method is built toward: you <strong>move your Survivor Brain from the captain's seat to the copilot's seat.</strong><sup><a href="#c2">2</a></sup> It's still aboard — it just stops flying the plane.</p>
+  <div class="reveal" id="r1">
+    <button>The science in one line →</button>
+    <div class="body"><div class="call note"><span class="tag">The science in one line</span><p>A PQ rep recruits your middle prefrontal cortex and right brain, and repeating it literally builds <strong>new neural pathways that persist like muscle memory</strong> — so calm stops being a mood you wait for and becomes a circuit you've trained.<sup><a href="#c2">2</a></sup></p></div></div>
+  </div>
+
+  <h2><span class="num">3</span>Do it now — three reps in a row</h2>
+  <p>Reading about reps builds nothing. Let's actually train. Below is a ten-second timer. You'll press it <strong>three times</strong> — and each time, put your attention somewhere different. Don't aim for a blank mind; just keep gently returning your attention to the sensation when it wanders. The returning <em>is</em> the rep.</p>
+  <div class="card">
+    <p style="margin:0 0 4px;"><strong>Rep 1 — Touch.</strong> Rub your fingertips together, or press your palm flat on the desk. Feel texture, temperature, pressure.</p>
+    <p style="margin:0 0 4px;"><strong>Rep 2 — Sound.</strong> Stop and listen. Find the <em>farthest</em> sound you can hear, then the nearest. Just receive them.</p>
+    <p style="margin:0;"><strong>Rep 3 — Weight.</strong> Feel the weight of your body on the seat, and your feet on the floor. Notice gravity holding you.</p>
+  </div>
+  <div class="timer">
+    <div style="font-size:.82rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);" id="repLabel">Rep 1 of 3 · Touch</div>
+    <div class="ring" id="ring">10</div>
+    <button id="go">Begin rep 1</button>
+    <p style="margin:14px 0 0;font-size:.9rem;color:var(--ink-soft);" id="tmsg">Press start, then put all of your attention on your fingertips. Nowhere else.</p>
+  </div>
+
+  <h2><span class="num">4</span>Rep moments: a menu for tomorrow</h2>
+  <p>You don't need to set aside time for this. The secret is to <em>hitchhike</em> reps onto things you already do. Here is the book's menu — pick the ones that fit your day:<sup><a href="#c1">1</a></sup></p>
+  <div class="card">
+    <h3 style="margin-top:0;">🪥 Brushing your teeth</h3>
+    <p style="margin-bottom:0;">Feel the bristles moving against each tooth. Notice the smell of the paste, the texture of the foam. A rep you already do twice a day.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">🚿 Showering</h3>
+    <p style="margin-bottom:0;">Pick <em>one</em> water sensation — the drumming on your shoulders, the warmth, the sound. Close your eyes for a few seconds and let it be your whole world.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">🍽 Eating</h3>
+    <p style="margin-bottom:0;">For a few bites, taste fully — the flavor, the texture, the temperature. Put the fork down between bites and actually arrive at the food.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">🏃 Exercise — zone <em>in</em></h3>
+    <p style="margin-bottom:0;">Instead of distracting yourself from the burn, put your attention <em>on</em> the ache. The sensation you usually flee becomes a rep.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">🎵 Listening to music</h3>
+    <p style="margin-bottom:0;">Follow one instrument all the way through — just the bass line, or only the drums. Track it like a thread.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;">❤️ Being with someone you love</h3>
+    <p style="margin-bottom:0;">Feel their heartbeat in a hug. Or look closely — see the colors and the sparkle in their eyes. <strong>One fully-present minute beats a whole scattered day.</strong></p>
+  </div>
+  <div class="chips">
+    <span class="chip">🪥 toothbrush</span><span class="chip">🚿 shower</span><span class="chip">🍽 first three bites</span>
+    <span class="chip">🏃 the ache</span><span class="chip">🎵 one instrument</span><span class="chip">❤️ their eyes</span>
+    <span class="chip">☕ the warm mug</span><span class="chip">🚶 feet on the ground</span>
+  </div>
+
+  <div class="quiz" id="q1">
+    <p class="q">Quick check — which of these counts as a real PQ rep?</p>
+    <button class="opt" data-ok="0">Telling yourself, "Relax, it's fine, stop worrying."</button>
+    <button class="opt" data-ok="1">For three breaths, feeling the warmth of the coffee mug in your hands.</button>
+    <button class="opt" data-ok="0">Thinking hard about why you keep getting anxious.</button>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <h2><span class="num">5</span>How to remember to remember</h2>
+  <p>The hard part isn't doing a rep — it's <em>remembering to.</em> The book offers two clever anchors that turn things you can't avoid into automatic reminders.</p>
+  <h3>① The bathroom as your reminder</h3>
+  <p>You visit it several times a day, no willpower required. Make a deal with yourself: <strong>every visit, one mindful minute.</strong> Feel the water on your hands, the floor under your feet, your breath. The room becomes a built-in PQ bell.</p>
+  <h3>② Your Saboteurs as your reminder</h3>
+  <p>This is the elegant one. Every time you catch and label a Saboteur — <em>"ah, the Judge again"</em> — let that catch <strong>trigger an immediate 10-second rep.</strong> The very thing that used to drag you down now becomes the cue to strengthen the brain that defeats it.</p>
+  <blockquote>What poetic justice it is to channel your Saboteur's energy into its own eventual demise!<cite>— Shirzad Chamine, <em>Positive Intelligence</em></cite></blockquote>
+
+  <h2><span class="num">6</span>The daily target</h2>
+  <p>The number to aim for is <strong>100 PQ reps a day.</strong><sup><a href="#c1">1</a></sup> It sounds like a lot until you realize each one is ten seconds — that's under twenty minutes total, scattered through a day you're living anyway. Think of it as the <strong>"10,000 steps" of the mind:</strong> a simple daily count that quietly rebuilds you.</p>
+  <p>In <strong>Chapter 6</strong>, we'll turn this target into a concrete 21-day plan — the stretch where the new neural pathways really set. For now, just start noticing and counting.</p>
+  <div class="call note"><span class="tag">Don't let it become a chore</span><p>The counting is a scaffold, not a master. If reps start to feel like one more thing to fail at, <em>that's your Saboteur talking</em> — it loves turning a gift into homework. Forget a day? You haven't fallen behind. Just start fresh on the next rep. This is meant to feel good; when it doesn't, that's the signal, not the failure.</p></div>
+
+  <div class="call sage"><span class="tag">A kind note for the heavy days</span><p>On a low or overwhelmed day, when everything feels like too much, a rep is the smallest doable thing in the world. You don't have to fix your mood, or think positive, or even feel better. You just have to feel your feet on the floor for ten seconds. That's a complete success — a tiny, reliable anchor you can reach for when nothing larger feels possible.</p></div>
+
+  <h2><span class="num">7</span>Before tomorrow night</h2>
+  <p>Tap each one as you do it. Five reps before tomorrow night, and you'll already have built something real.</p>
+  <ul class="check" id="checklist">
+    <li><span>Did the three guided reps above (touch, sound, weight).</span></li>
+    <li><span>One mindful minute on your next bathroom visit.</span></li>
+    <li><span>One rep while brushing your teeth — feel the bristles.</span></li>
+    <li><span>Caught a Saboteur, labelled it, and turned it into a 10-second rep.</span></li>
+    <li><span>One fully-present minute with a person (or pet) you love.</span></li>
+  </ul>
+
+  <div class="teacher">
+    <h3>I'm your teacher — ask me anything</h3>
+    <p>Mind wandered the whole time? That's normal — the gentle return <em>is</em> the rep. Not sure which everyday moments to hook reps onto, or how to use a Saboteur as a trigger? Just type your question back to me in the chat. When you're ready, say <code>next</code> and I'll open <strong>Chapter 5 — The Sage &amp; the Five Powers.</strong></p>
+  </div>
+
+  <div class="nav"><span>You are here: 4 / 6</span><span>Next → The Sage &amp; the Five Powers</span></div>
+
+  <ol class="cites" id="cites">
+    <li id="c1">1. The PQ rep (10 seconds / 3 breaths of attention on body or senses), the rep "moments" menu, the bathroom and Saboteur reminders, and the 100-reps-a-day target — Chamine, <em>Positive Intelligence</em>, Ch. 7, "PQ Brain Fitness Techniques."</li>
+    <li id="c2">2. The PQ Brain (middle prefrontal cortex + right hemisphere), the "captain's seat to copilot's seat" shift, and reps building persistent neural pathways like trained muscle — Ch. 7 and the Appendix, "PQ Brain Fundamentals."</li>
+  </ol>
+</div>
+
+<script>
+  // ---- reveal ----
+  var r1=document.getElementById('r1');
+  r1.querySelector('button').addEventListener('click',function(){r1.classList.add('open');});
+
+  // ---- quiz ----
+  document.querySelectorAll('#q1 .opt').forEach(function(b){
+    b.addEventListener('click',function(){
+      var ok=b.dataset.ok==='1', fb=document.getElementById('fb1');
+      document.querySelectorAll('#q1 .opt').forEach(function(x){x.disabled=true;});
+      b.classList.add(ok?'right':'wrong');
+      document.querySelector('#q1 .opt[data-ok="1"]').classList.add('right');
+      fb.className='fb show '+(ok?'ok':'no');
+      fb.innerHTML=ok
+        ? '✓ Yes. A rep is attention parked in a physical sensation for ~10 seconds. The warm mug is perfect — pure sensing, no thinking required.'
+        : 'Not quite. A rep isn’t a pep talk or analysis — those are still thoughts, which is exactly where the Saboteur lives. The rep is the warm coffee mug: full attention on a sensation, for three breaths.';
+    });
+  });
+
+  // ---- checklist (click to complete) ----
+  document.querySelectorAll('#checklist li').forEach(function(li){
+    li.addEventListener('click',function(){li.classList.toggle('done');});
+  });
+
+  // ---- rep timer (runs multiple times, cycles through 3 reps) ----
+  (function(){
+    var go=document.getElementById('go'),
+        ring=document.getElementById('ring'),
+        tmsg=document.getElementById('tmsg'),
+        label=document.getElementById('repLabel'),
+        timer=null, rep=0;
+    var reps=[
+      {name:'Touch',  msg:'All of your attention on your fingertips or palm. Texture, warmth, pressure.'},
+      {name:'Sound',  msg:'Listen. Reach for the farthest sound, then the nearest. Just receive.'},
+      {name:'Weight', msg:'Feel your body on the seat and your feet on the floor. Gravity holding you.'}
+    ];
+    var done=[
+      'Nice — one rep down. Now shift to <strong>sound</strong> and press again.',
+      'Two reps in. Last one: the <strong>weight</strong> of your body. Press again.',
+      '<strong>Three reps done.</strong> That small island of quiet is your PQ Brain getting stronger. Press <em>Again</em> any time — that’s how you get to 100.'
+    ];
+    function arm(){
+      var r=reps[rep%3];
+      label.textContent='Rep '+((rep%3)+1)+' of 3 · '+r.name;
+      ring.textContent='10';
+      go.textContent= rep===0 ? 'Begin rep 1' : 'Begin rep '+((rep%3)+1);
+      tmsg.innerHTML=r.msg;
+    }
+    go.addEventListener('click',function(){
+      if(timer) return;
+      var r=reps[rep%3], n=10;
+      go.disabled=true; ring.textContent=n; tmsg.innerHTML=r.msg;
+      timer=setInterval(function(){
+        n--; ring.textContent=n;
+        if(n<=0){
+          clearInterval(timer); timer=null;
+          ring.textContent='✓';
+          tmsg.innerHTML=done[rep%3];
+          rep++;
+          go.disabled=false;
+          var nextR=reps[rep%3];
+          label.textContent='Rep '+((rep%3)+1)+' of 3 · '+nextR.name;
+          go.textContent= (rep%3)===0 ? 'Again (rep 1)' : 'Begin rep '+((rep%3)+1);
+        }
+      },1000);
+    });
+    arm();
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PQ · Lesson 5 — The Sage &amp; the Five Powers</title>
+<style>
+  :root{
+    --bg:#f7f3ec; --bg2:#efe8dc; --paper:#fffdf9; --ink:#2a2521; --ink-soft:#5b524a;
+    --sage:#3f7d6e; --sage-deep:#2c5d51; --sage-bg:#e7f0ec;
+    --clay:#b14b39; --clay-bg:#f6e7e2; --amber:#c2872a; --amber-bg:#f7ecd6;
+    --line:#e2d8c8; --shadow:0 6px 24px rgba(60,45,30,.10); --radius:16px;
+    --serif:"Iowan Old Style","Palatino Linotype",Palatino,Georgia,"Times New Roman",serif;
+    --sans:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--sans);
+    line-height:1.65;font-size:18px;-webkit-font-smoothing:antialiased;}
+  .wrap{max-width:760px;margin:0 auto;padding:32px 22px 96px;}
+  /* ---- hero ---- */
+  .hero{background:linear-gradient(135deg,var(--sage-deep),var(--sage));color:#fff;
+    border-radius:var(--radius);padding:34px 32px;box-shadow:var(--shadow);position:relative;overflow:hidden;}
+  .hero::after{content:"";position:absolute;right:-40px;top:-40px;width:180px;height:180px;
+    background:radial-gradient(circle,rgba(255,255,255,.18),transparent 70%);}
+  .hero .kicker{font-family:var(--sans);text-transform:uppercase;letter-spacing:.16em;
+    font-size:.72rem;font-weight:700;opacity:.85;margin:0 0 10px;}
+  .hero h1{font-family:var(--serif);font-weight:600;font-size:2.05rem;line-height:1.15;margin:0 0 10px;}
+  .hero p{margin:0;opacity:.94;font-size:1.02rem;}
+  .meta{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;font-size:.82rem;opacity:.92;}
+  .meta span{display:inline-flex;align-items:center;gap:6px;}
+  /* ---- progress dots ---- */
+  .dots{display:flex;gap:7px;justify-content:center;margin:22px 0 4px;}
+  .dots i{width:9px;height:9px;border-radius:50%;background:var(--line);display:block;}
+  .dots i.on{background:var(--sage);} .dots i.cur{background:var(--clay);transform:scale(1.35);}
+  /* ---- typography ---- */
+  h2{font-family:var(--serif);font-weight:600;font-size:1.5rem;margin:42px 0 12px;color:var(--ink);
+    display:flex;align-items:center;gap:11px;}
+  h2 .num{flex:none;width:30px;height:30px;border-radius:50%;background:var(--sage);color:#fff;
+    font-family:var(--sans);font-size:.95rem;font-weight:700;display:grid;place-items:center;}
+  h3{font-family:var(--serif);font-weight:600;font-size:1.18rem;margin:26px 0 8px;}
+  p{margin:0 0 16px;} strong{color:var(--ink);} a{color:var(--sage-deep);}
+  .lead{font-size:1.12rem;color:var(--ink-soft);}
+  .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:20px 0;}
+  /* ---- callouts ---- */
+  .call{border-radius:14px;padding:16px 20px;margin:20px 0;border-left:5px solid;}
+  .call p:last-child{margin-bottom:0;}
+  .call .tag{font-size:.7rem;font-weight:700;text-transform:uppercase;letter-spacing:.12em;
+    display:block;margin-bottom:6px;}
+  .sage{background:var(--sage-bg);border-color:var(--sage);} .sage .tag{color:var(--sage-deep);}
+  .saboteur{background:var(--clay-bg);border-color:var(--clay);} .saboteur .tag{color:var(--clay);}
+  .note{background:var(--amber-bg);border-color:var(--amber);} .note .tag{color:var(--amber);}
+  blockquote{font-family:var(--serif);font-style:italic;font-size:1.18rem;color:var(--sage-deep);
+    border-left:4px solid var(--sage);margin:24px 0;padding:6px 0 6px 20px;}
+  blockquote cite{display:block;font-size:.82rem;font-style:normal;color:var(--ink-soft);margin-top:8px;}
+  /* ---- do-now box (practice) ---- */
+  .donow{background:#fff;border:2px dashed var(--clay);border-radius:var(--radius);padding:24px;margin:26px 0;}
+  .donow h3{margin-top:0;color:var(--clay);} .donow h3::before{content:"▶  ";}
+  /* ---- interactive: quiz ---- */
+  .quiz{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:22px 24px;box-shadow:var(--shadow);margin:22px 0;}
+  .quiz .q{font-weight:600;margin-bottom:14px;}
+  .opt{display:block;width:100%;text-align:left;background:var(--bg);border:1.5px solid var(--line);
+    border-radius:11px;padding:12px 16px;margin:8px 0;font:inherit;color:inherit;cursor:pointer;transition:.15s;}
+  .opt:hover{border-color:var(--sage);background:var(--sage-bg);}
+  .opt.right{border-color:var(--sage);background:var(--sage-bg);font-weight:600;}
+  .opt.wrong{border-color:var(--clay);background:var(--clay-bg);}
+  .fb{margin-top:12px;padding:12px 16px;border-radius:11px;font-size:.95rem;display:none;}
+  .fb.show{display:block;} .fb.ok{background:var(--sage-bg);color:var(--sage-deep);}
+  .fb.no{background:var(--clay-bg);color:var(--clay);}
+  /* ---- reveal ---- */
+  .reveal{margin:12px 0;} .reveal>button{background:var(--sage);color:#fff;border:0;border-radius:10px;
+    padding:10px 18px;font:inherit;font-weight:600;cursor:pointer;} .reveal>button:hover{background:var(--sage-deep);}
+  .reveal .body{display:none;margin-top:12px;} .reveal.open .body{display:block;} .reveal.open>button{display:none;}
+  /* ---- checklist ---- */
+  .check{list-style:none;padding:0;margin:16px 0;}
+  .check li{background:var(--paper);border:1px solid var(--line);border-radius:11px;margin:8px 0;
+    padding:12px 16px;display:flex;gap:12px;align-items:flex-start;cursor:pointer;transition:.15s;}
+  .check li::before{content:"○";color:var(--ink-soft);font-size:1.2rem;line-height:1.3;flex:none;}
+  .check li.done{background:var(--sage-bg);border-color:var(--sage);}
+  .check li.done::before{content:"●";color:var(--sage);}
+  .check li.done span{text-decoration:line-through;color:var(--ink-soft);}
+  /* ---- rep timer ---- */
+  .timer{text-align:center;background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);
+    padding:26px;box-shadow:var(--shadow);margin:22px 0;}
+  .ring{font-family:var(--serif);font-size:3.2rem;color:var(--sage-deep);margin:6px 0;font-variant-numeric:tabular-nums;}
+  .timer button{background:var(--clay);color:#fff;border:0;border-radius:30px;padding:12px 30px;
+    font:inherit;font-weight:700;cursor:pointer;} .timer button:hover{filter:brightness(.94);}
+  /* ---- pills / chips ---- */
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0;}
+  .chip{background:var(--bg2);border:1px solid var(--line);border-radius:30px;padding:6px 14px;font-size:.85rem;}
+  /* ---- footnotes / cite ---- */
+  sup a{font-size:.7em;text-decoration:none;color:var(--clay);font-weight:700;}
+  .cites{font-size:.82rem;color:var(--ink-soft);border-top:1px solid var(--line);margin-top:40px;padding-top:16px;}
+  .cites li{margin:4px 0;}
+  /* ---- teacher footer ---- */
+  .teacher{background:var(--sage-deep);color:#fff;border-radius:var(--radius);padding:22px 26px;margin:40px 0 0;}
+  .teacher h3{color:#fff;margin:0 0 8px;} .teacher p{margin:0;opacity:.93;font-size:.96rem;}
+  .teacher code{background:rgba(255,255,255,.16);padding:2px 7px;border-radius:6px;}
+  .nav{display:flex;justify-content:space-between;margin-top:26px;font-size:.9rem;}
+  .nav a{text-decoration:none;color:var(--sage-deep);font-weight:600;}
+  /* ---- reference table ---- */
+  table{width:100%;border-collapse:collapse;margin:18px 0;font-size:.94rem;}
+  th,td{text-align:left;padding:11px 12px;border-bottom:1px solid var(--line);vertical-align:top;}
+  th{font-family:var(--sans);font-size:.72rem;text-transform:uppercase;letter-spacing:.1em;color:var(--ink-soft);}
+  @media print{body{background:#fff;font-size:12pt}.hero{box-shadow:none}.teacher,.nav,.timer button,.reveal>button{-webkit-print-color-adjust:exact;print-color-adjust:exact}.wrap{max-width:100%}}
+  @media(max-width:560px){body{font-size:16px}.hero h1{font-size:1.6rem}.wrap{padding:18px 14px 70px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="hero">
+    <p class="kicker">Positive Intelligence · Chapter 5 of 6</p>
+    <h1>The Sage &amp; the Five Powers</h1>
+    <p>Where the Saboteur reacts, the Sage responds — five ways to meet anything.</p>
+    <div class="meta"><span>⏱ ~10 min</span><span>🎯 Turn a problem into a gift</span><span>✋ Power games</span></div>
+  </div>
+  <div class="dots"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="cur"></i><i></i></div>
+
+  <p class="lead">So far you've learned to catch the Saboteur in the act. This chapter is the other half of the move: where you go <em>instead.</em> Meet the Sage — the calm, resourceful part of you that's already there — and the five quick "power games" that switch it on in seconds.</p>
+
+  <h2><span class="num">1</span>The Sage perspective</h2>
+  <p>The Sage is not a saint you have to become. It's the <strong>deeper, wiser you</strong> that's already present underneath the noise — the part that can stay steady and clear even when things go sideways. And it holds one stubborn stance toward everything that happens:</p>
+  <blockquote>Every challenge is either already a gift and an opportunity, or could be actively turned into one.<cite>— the Sage perspective, Chamine, <em>Positive Intelligence</em></cite></blockquote>
+  <p>Notice the word <em>every.</em> It's doing the heavy lifting. <strong>Every removes the loophole</strong> — the "well, <em>this</em> one's just bad" escape hatch the Saboteur loves. And notice it's <strong>active, not passive.</strong> The Sage doesn't pretend a hard thing is secretly nice. It says: <em>this can be turned into something useful — let's go find out how.</em></p>
+
+  <div class="call sage"><span class="tag">A Chinese parable — the Stallion Story</span>
+    <p>A farmer's only horse runs away. "How awful," say the neighbors. The farmer: <em>"Who knows what is good and what is bad?"</em> Days later the horse returns, leading a herd of wild stallions. "How wonderful!" Same reply. His son, breaking one in, falls and shatters his leg. "How terrible!" Same reply. Then the army marches through, conscripting every able-bodied young man for a war few will survive — and passes the son by.</p>
+  </div>
+  <p>The refrain — <em>"Who knows what is good and what is bad?"</em> — isn't fatalism. It's a correction to the <strong>Judge's tunnel vision.</strong> The Judge slaps "BAD" on an event the instant it lands, certain it knows the whole story. The Sage simply keeps the question open long enough for the gift to show up — and very often, it does.</p>
+
+  <h2><span class="num">2</span>Do it now — the Three-Gifts technique</h2>
+  <p>This is the most portable Sage tool in the book, and you're going to run it on a real problem right now — not a hypothetical one.</p>
+  <div class="donow">
+    <h3>Three Gifts from a real situation</h3>
+    <p>Bring to mind <strong>one situation that's stressing you right now</strong> — a setback at work, a hard conversation, a worry on a loop. Hold it clearly.</p>
+    <p>Now write down <strong>at least three ways this could become a gift or an opportunity.</strong> Any time frame counts — next week, next year, a decade out. Reach. Stretch for the third one even if the first two come easy.</p>
+    <textarea id="gifts" rows="5" style="width:100%;border:1.5px solid var(--line);border-radius:11px;padding:12px 14px;font:inherit;color:inherit;background:var(--bg);resize:vertical;" placeholder="1. This forces me to finally…&#10;2. A year from now this might mean…&#10;3. The skill I'd build from handling this is…"></textarea>
+    <p style="margin:14px 0 0;"><strong>Two honest caveats:</strong> accepting something as a gift does <em>not</em> mean inviting more of it, and it does <em>not</em> mean doing nothing. You can act decisively to change a situation <em>and</em> hold it as an opportunity at the same time. And if no gift genuinely fits? Then the Sage's move is simply to <strong>let it go — fully, with no residue.</strong> No grudge, no replay, no tax. Gift or release. Those are the only two honest endings.</p>
+  </div>
+  <div class="call note"><span class="tag">Why this lands</span><p>The Saboteur's whole grip is the certainty that a thing is <em>simply</em> bad and that's the end of it. The moment you list even one plausible gift, that certainty cracks — and the stress drops with it. You don't have to <em>believe</em> the gifts fully. Generating them is enough to loosen the grip.</p></div>
+
+  <h2><span class="num">3</span>The five Sage powers</h2>
+  <figure style="margin:24px 0;text-align:center;">
+    <svg viewBox="0 0 720 480" style="width:100%;max-width:660px;height:auto;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;" role="img" aria-label="The Sage at the centre with its five powers around it: Empathize (Visualize the Child), Explore (Fascinated Anthropologist), Innovate (Yes and), Navigate (Flash Forward), and Activate (Preempt the Saboteurs).">
+      <g stroke="#9ec3b6" stroke-width="1.5">
+        <line x1="360" y1="240" x2="360" y2="92"/><line x1="360" y1="240" x2="504" y2="193"/>
+        <line x1="360" y1="240" x2="449" y2="360"/><line x1="360" y1="240" x2="271" y2="360"/>
+        <line x1="360" y1="240" x2="216" y2="193"/>
+      </g>
+      <g text-anchor="middle">
+        <g><ellipse cx="360" cy="84" rx="74" ry="34" fill="#fffdf9" stroke="#3f7d6e" stroke-width="2"/>
+          <text x="360" y="80" font-size="13.5" font-weight="700" fill="#2c5d51">Empathize</text>
+          <text x="360" y="98" font-size="10.5" font-style="italic" fill="#5b524a">Visualize the Child</text></g>
+        <g><ellipse cx="504" cy="193" rx="80" ry="34" fill="#fffdf9" stroke="#3f7d6e" stroke-width="2"/>
+          <text x="504" y="189" font-size="13.5" font-weight="700" fill="#2c5d51">Explore</text>
+          <text x="504" y="207" font-size="10" font-style="italic" fill="#5b524a">Fascinated Anthropologist</text></g>
+        <g><ellipse cx="449" cy="364" rx="74" ry="34" fill="#fffdf9" stroke="#3f7d6e" stroke-width="2"/>
+          <text x="449" y="360" font-size="13.5" font-weight="700" fill="#2c5d51">Innovate</text>
+          <text x="449" y="378" font-size="10.5" font-style="italic" fill="#5b524a">"Yes… and…"</text></g>
+        <g><ellipse cx="271" cy="364" rx="74" ry="34" fill="#fffdf9" stroke="#3f7d6e" stroke-width="2"/>
+          <text x="271" y="360" font-size="13.5" font-weight="700" fill="#2c5d51">Navigate</text>
+          <text x="271" y="378" font-size="10.5" font-style="italic" fill="#5b524a">Flash Forward</text></g>
+        <g><ellipse cx="216" cy="193" rx="78" ry="34" fill="#fffdf9" stroke="#3f7d6e" stroke-width="2"/>
+          <text x="216" y="189" font-size="13.5" font-weight="700" fill="#2c5d51">Activate</text>
+          <text x="216" y="207" font-size="10.5" font-style="italic" fill="#5b524a">Preempt the Saboteurs</text></g>
+      </g>
+      <circle cx="360" cy="240" r="60" fill="#3f7d6e"/>
+      <text x="360" y="236" text-anchor="middle" font-size="14" font-weight="700" fill="#fff">THE</text>
+      <text x="360" y="255" text-anchor="middle" font-size="16" font-weight="700" fill="#fff">SAGE</text>
+    </svg>
+    <figcaption style="font-size:.82rem;color:#5b524a;margin-top:8px;font-style:italic;">One stance, five moves. Each power has a one-minute "game" that switches it on.</figcaption>
+  </figure>
+  <p>The Sage perspective is the <em>stance.</em> The five powers are the <em>moves</em> — five distinct ways to respond to a challenge, each with a quick "power game" that switches it on in about a minute. You won't always need all five.</p>
+  <div class="call sage"><span class="tag">Use only what the moment needs</span><p>"If the house is on fire, you will probably want to just <strong>Activate</strong> your intention to run." Pick the power the situation actually calls for. Most moments need one, not the whole set.</p></div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--sage-deep);">🫶 Empathize</h3>
+    <p style="margin-bottom:8px;"><strong>The essence:</strong> appreciation, compassion, and forgiveness — toward yourself and others. This is the direct <strong>antidote to the Judge.</strong> Reach for it when your emotional reserves are low.</p>
+    <p style="margin-bottom:0;"><strong>Power game — "Visualize the Child":</strong> picture yourself (or the person you're struggling with) as a five-year-old radiating that pure, innocent essence — holding a puppy, building a sandcastle. Tenderness comes almost automatically.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--sage-deep);">🔭 Explore</h3>
+    <p style="margin-bottom:8px;"><strong>The essence:</strong> curiosity, openness, and wonder. <em>"What more can I discover here?"</em> — instead of rushing to judge, fix, or control.</p>
+    <p style="margin-bottom:0;"><strong>Power game — "Fascinated Anthropologist":</strong> observe what simply <em>is</em>, without changing it. In a conflict, drop your grievances for three minutes and get genuinely fascinated with <em>why the other person feels exactly as they do.</em></p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--sage-deep);">💡 Innovate</h3>
+    <p style="margin-bottom:8px;"><strong>The essence:</strong> inventing what isn't there yet. <em>"What's a whole new way to do this?"</em> The killer of innovation is evaluating ideas while you're still generating them — so aim for <strong>volume, not quality.</strong></p>
+    <p style="margin-bottom:0;"><strong>Power game — "Yes… and…":</strong> before each new idea, appreciate the last one: <em>"Yes, what I love about that idea is… and…"</em> It keeps the Judge out of the room while ideas multiply.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--sage-deep);">🧭 Navigate</h3>
+    <p style="margin-bottom:8px;"><strong>The essence:</strong> choosing by your internal compass — your deeply held values, meaning, and purpose — rather than by fear or fog. When the path ahead is unclear, the compass still points true.</p>
+    <p style="margin-bottom:0;"><strong>Power game — "Flash Forward":</strong> imagine yourself at the very end of your life, looking back. <em>What do you wish you'd chosen here?</em> The answer usually arrives instantly and clearly.</p>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--sage-deep);">⚡ Activate</h3>
+    <p style="margin-bottom:8px;"><strong>The essence:</strong> pure, focused action with no Saboteur static — the calm of a martial artist in flow. (It's the absence of this that explains "choking" under pressure.)</p>
+    <p style="margin-bottom:0;"><strong>Power game — "Preempt the Saboteurs":</strong> before you act, anticipate exactly how your top Saboteurs will try to derail you — so you can intercept their thoughts the moment they show up, instead of being surprised by them.</p>
+  </div>
+
+  <div class="reveal" id="r1">
+    <button>See all five power-game one-liners →</button>
+    <div class="body"><div class="call sage"><span class="tag">The five games, pocket version</span><p>
+      🫶 <strong>Empathize</strong> — Visualize the Child.<br>
+      🔭 <strong>Explore</strong> — be the Fascinated Anthropologist.<br>
+      💡 <strong>Innovate</strong> — "Yes… and…".<br>
+      🧭 <strong>Navigate</strong> — Flash Forward to the end of your life.<br>
+      ⚡ <strong>Activate</strong> — Preempt the Saboteurs.
+    </p></div></div>
+  </div>
+
+  <h2><span class="num">4</span>Do it now — Visualize the Child (on yourself)</h2>
+  <p>If you came to this course carrying a harsh inner critic or a low, heavy mood, this one is for you. The Judge's favorite target is <em>you</em> — and Empathize is its direct antidote. So let's aim it inward.</p>
+  <div class="donow">
+    <h3>One minute as a five-year-old</h3>
+    <p>Close your eyes for a moment and picture <strong>yourself at about five years old.</strong> Not the adult you judge so freely — the small child you once were, radiating that pure, unguarded essence. See them holding a puppy, or crouched over a sandcastle, completely absorbed, completely worthy of care.</p>
+    <p>Sit with that image for a full minute. Notice the warmth that rises — the protectiveness, the tenderness. <strong>That child is still you.</strong> The person your Judge has been so hard on is the very same one in the picture.</p>
+    <p style="margin-bottom:0;"><strong>Make it stick:</strong> find a real childhood photo of yourself and keep it on your phone. When the Judge starts up, open it. It's very hard to savage a five-year-old building a sandcastle — and that's exactly the point.</p>
+  </div>
+  <div class="timer">
+    <div class="ring" id="ring">60</div>
+    <button id="go">Begin the minute</button>
+    <p style="margin:14px 0 0;font-size:.9rem;color:var(--ink-soft);" id="tmsg">Picture the five-year-old you. Let the tenderness come.</p>
+  </div>
+
+  <h2><span class="num">5</span>Match the moment to the power</h2>
+  <p>The skill is choosing the <em>right</em> power for the situation in front of you. Three quick reps:</p>
+
+  <div class="quiz" id="q1">
+    <p class="q">You're <strong>stuck choosing between two good job offers</strong> and going in circles. Which power fits best?</p>
+    <button class="opt" data-ok="0">Innovate — "Yes… and…"</button>
+    <button class="opt" data-ok="1">Navigate — "Flash Forward"</button>
+    <button class="opt" data-ok="0">Activate — "Preempt the Saboteurs"</button>
+    <div class="fb" id="fb1"></div>
+  </div>
+
+  <div class="quiz" id="q2">
+    <p class="q">A colleague snapped at you in a meeting and you're still <strong>fuming and replaying it.</strong> Which power dissolves the heat fastest?</p>
+    <button class="opt" data-ok="1">Explore — "Fascinated Anthropologist"</button>
+    <button class="opt" data-ok="0">Activate — "Preempt the Saboteurs"</button>
+    <button class="opt" data-ok="0">Navigate — "Flash Forward"</button>
+    <div class="fb" id="fb2"></div>
+  </div>
+
+  <div class="quiz" id="q3">
+    <p class="q">You're about to <strong>give a high-stakes presentation</strong> and your Judge is whispering "you'll blank." Which power steadies you?</p>
+    <button class="opt" data-ok="0">Empathize — "Visualize the Child"</button>
+    <button class="opt" data-ok="0">Innovate — "Yes… and…"</button>
+    <button class="opt" data-ok="1">Activate — "Preempt the Saboteurs"</button>
+    <div class="fb" id="fb3"></div>
+  </div>
+
+  <h2><span class="num">6</span>Pushed, or pulled?</h2>
+  <div class="call note"><span class="tag">The whole chapter in one line</span><p>The Saboteur <strong>pushes</strong> you into action with fear, guilt, and shame — a hand at your back you'll eventually resent. The Sage <strong>pulls</strong> you forward with compassion, curiosity, creativity, and joy — a calmer, more durable fuel. Same action, opposite engine. <em>Would you rather be pushed or pulled?</em></p></div>
+
+  <div class="call sage"><span class="tag">A short, kind word</span><p>Five powers can feel like a lot to carry. You don't have to. For a harsh inner critic and a low mood, <strong>Empathize is the one muscle most worth building</strong> — start there, and start with yourself. The other four will be waiting when a moment actually calls for them. One power, practiced kindly, is plenty for now.</p></div>
+
+  <div class="teacher">
+    <h3>I'm your teacher — ask me anything</h3>
+    <p>Did a gift surface in your Three-Gifts list that surprised you? Did the childhood image land — or feel hard to reach? Either is worth talking through; just type your question back to me. When you're ready to make this a daily habit, say <code>next</code> and I'll open <strong>Chapter 6 — Your Daily PQ Habit.</strong></p>
+  </div>
+
+  <div class="nav"><span>You are here: 5 / 6</span><span>Next → Your Daily PQ Habit</span></div>
+
+  <ol class="cites" id="cites">
+    <li id="c1">1. The Sage perspective — "every challenge is already a gift and opportunity or could be turned into one," the Stallion Story, and the Three-Gifts technique — Chamine, <em>Positive Intelligence</em>, Ch. 5 (The Sage Perspective).</li>
+    <li id="c2">2. The five Sage powers (Empathize, Explore, Innovate, Navigate, Activate) and their power games — Ch. 6 (The Five Sage Powers).</li>
+    <li id="c3">3. Push vs. pull — the Saboteur pushes via fear/guilt/shame; the Sage pulls via compassion/curiosity/creativity/joy — Chamine, <em>Positive Intelligence</em>.</li>
+  </ol>
+</div>
+
+<script>
+  // quizzes
+  function wireQuiz(id, okMsg, noMsg){
+    document.querySelectorAll('#'+id+' .opt').forEach(function(b){
+      b.addEventListener('click',function(){
+        var ok=b.dataset.ok==='1', fb=document.getElementById('fb'+id.slice(1));
+        document.querySelectorAll('#'+id+' .opt').forEach(function(x){x.disabled=true;});
+        b.classList.add(ok?'right':'wrong');
+        document.querySelector('#'+id+' .opt[data-ok="1"]').classList.add('right');
+        fb.className='fb show '+(ok?'ok':'no');
+        fb.innerHTML=ok?okMsg:noMsg;
+      });
+    });
+  }
+  wireQuiz('q1',
+    '✓ Yes — <strong>Navigate / Flash Forward.</strong> Picture yourself at the end of your life looking back: which choice would you be glad you made? A values question, not a pros-and-cons spreadsheet, cuts through the loop.',
+    'Not quite. This is a values-and-meaning decision, so the fit is <strong>Navigate — "Flash Forward."</strong> Imagine the end of your life looking back: which offer would you be glad you chose?');
+  wireQuiz('q2',
+    '✓ Exactly — <strong>Explore / Fascinated Anthropologist.</strong> Drop the grievance for three minutes and get curious about <em>why</em> they reacted that way. Curiosity and resentment can\'t occupy the mind at the same time.',
+    'Not quite. The fastest release here is <strong>Explore — "Fascinated Anthropologist."</strong> Get genuinely curious about why they felt the need to snap; curiosity dissolves the heat that replaying only feeds.');
+  wireQuiz('q3',
+    '✓ Right — <strong>Activate / Preempt the Saboteurs.</strong> Name in advance exactly how your Judge will try to trip you ("you\'ll blank"), so when it speaks mid-talk you recognize it instead of believing it. That\'s how you stay in flow instead of choking.',
+    'Not quite. For focused performance under pressure, reach for <strong>Activate — "Preempt the Saboteurs."</strong> Anticipate the Judge\'s exact line ahead of time so you can intercept it the instant it shows up.');
+
+  // reveal
+  var r=document.getElementById('r1');
+  r.querySelector('button').addEventListener('click',function(){r.classList.add('open');});
+
+  // timer (60s Visualize-the-Child)
+  var go=document.getElementById('go'),ring=document.getElementById('ring'),tmsg=document.getElementById('tmsg'),t;
+  go.addEventListener('click',function(){
+    var n=60;go.disabled=true;ring.textContent=n;tmsg.textContent='Picture the five-year-old you. Let the tenderness come.';
+    t=setInterval(function(){
+      n--;ring.textContent=n;
+      if(n<=0){clearInterval(t);ring.textContent='✓';tmsg.innerHTML='<strong>That warmth</strong> — that\'s the Sage meeting you with compassion. It\'s the exact opposite of the Judge, and it\'s always available.';go.disabled=false;go.textContent='Again';}
+    },1000);
+  });
+</script>
+</body>
+</html>
