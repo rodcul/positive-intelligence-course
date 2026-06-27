@@ -10,7 +10,7 @@ A short, practice-first course (~1 hour) for building **Positive Intelligence (P
 - Custom inline-SVG diagrams, interactive quizzes, a rep timer, and a daily-plan worksheet
 
 ## Credit
-Based on the concepts in *Positive Intelligence* by **Shirzad Chamine** (2012). This is an independent educational study aid containing brief cited quotations; it is not affiliated with or endorsed by the author. For the full work, [get the book](https://www.positiveintelligence.com/book/).
+Based on the concepts in *Positive Intelligence* by **Shirzad Chamine** (2012). This is an independent educational study aid containing brief cited quotations; it is not affiliated with or endorsed by the author. For the full work, [get the book](https://www.amazon.com/Positive-Intelligence-Individuals-Achieve-Potential/dp/1608322785).
 
 ## A note
 Positive Intelligence is a mental-fitness practice — genuinely helpful for stress and mood, and best held *alongside* professional support when low mood is heavy, not instead of it.
